@@ -4,6 +4,15 @@ NLP 课程项目。一个面向**劳动争议咨询**（不是法律检索）的
 
 > 本项目是课程演示，输出不构成法律意见。法条原文来自公开整理仓库，正式引用应以 [国家法律法规数据库](https://flk.npc.gov.cn/) 为准。
 
+## 演示视频 / Demo video
+
+[观看或下载五分钟英文演示视频](docs/video/LexFlow_demo.mp4)（MP4，1080p）。
+
+The five-minute English demo introduces the motivation, methodology, implementation,
+and key results of LexFlow. It demonstrates interface-language switching, follow-up
+questions and user answers, fact correction and recalculation, and document export.
+Recorded application interactions are edited for time.
+
 ---
 
 ## 0. 这次返工解决了什么
