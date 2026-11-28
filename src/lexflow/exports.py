@@ -48,7 +48,7 @@ def _blocks(text: str):
             yield "text", plain_text(line.removeprefix("> "))
 
 
-def export_docx(text: str) -> bytes:
+def export_docx(text: str, language: str = "zh") -> bytes:
     from docx import Document
     from docx.shared import Inches, Pt, RGBColor
     from docx.oxml import OxmlElement
@@ -93,11 +93,12 @@ def export_docx(text: str) -> bytes:
             doc.add_paragraph(value)
     footer = section.footer.paragraphs[0]
     footer.alignment = 1
-    footer.add_run("第 ")
+    footer.add_run("Page " if language == "en" else "第 ")
     field = OxmlElement("w:fldSimple")
     field.set(qn("w:instr"), "PAGE")
     footer._p.append(field)
-    footer.add_run(" 页")
+    if language != "en":
+        footer.add_run(" 页")
     result = io.BytesIO()
     doc.save(result)
     return result.getvalue()
@@ -123,7 +124,7 @@ def _pdf_font() -> str:
     return "STSong-Light"
 
 
-def export_pdf(text: str) -> bytes:
+def export_pdf(text: str, language: str = "zh") -> bytes:
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.pagesizes import letter
@@ -159,7 +160,8 @@ def export_pdf(text: str) -> bytes:
     result = io.BytesIO()
     def page_number(canvas, doc):
         canvas.setFont(font, 9)
-        canvas.drawCentredString(letter[0] / 2, 27, f"第 {doc.page} 页")
+        label = f"Page {doc.page}" if language == "en" else f"第 {doc.page} 页"
+        canvas.drawCentredString(letter[0] / 2, 27, label)
     SimpleDocTemplate(result, pagesize=letter, leftMargin=57.6, rightMargin=57.6,
                       topMargin=54, bottomMargin=48).build(
                           blocks or [Paragraph("空白草稿", styles["text"])],
