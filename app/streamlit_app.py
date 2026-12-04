@@ -56,6 +56,18 @@ st.markdown(
     section[data-testid="stSidebar"] h1 { font-size: 1.8rem; }
     /* Keep the first row below Streamlit's fixed 60px toolbar. */
     .block-container { padding-top: calc(60px + 1rem); }
+    @media (min-width: 641px) {
+        .st-key-chat-history, .st-key-case-details {
+            overscroll-behavior-y: contain;
+        }
+    }
+    /* Leave room for the chat composer and the case view selector. */
+    :is(.st-key-chat-history, div:has(> .st-key-chat-history)) {
+        max-height: max(12rem, calc(100dvh - 17rem));
+    }
+    :is(.st-key-case-details, div:has(> .st-key-case-details)) {
+        max-height: max(12rem, calc(100dvh - 10rem));
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -374,11 +386,12 @@ def main() -> None:
     with left:
         st.subheader(t("咨询对话"))
         history = present(st.session_state.history)
-        for msg in history:
-            with st.chat_message(msg["role"]):
-                st.markdown(msg["content"])
-                if msg["role"] == "assistant" and msg.get("status"):
-                    st.caption(t(STATUS.get(msg["status"], msg["status"])))
+        with st.container(height=640, border=False, key="chat-history"):
+            for msg in history:
+                with st.chat_message(msg["role"]):
+                    st.markdown(msg["content"])
+                    if msg["role"] == "assistant" and msg.get("status"):
+                        st.caption(t(STATUS.get(msg["status"], msg["status"])))
         text = st.chat_input(t("用大白话描述你的情况，例如：公司把我辞退了，理由是严重违纪……"))
         if text:
             if is_english_example():
@@ -403,6 +416,8 @@ def main() -> None:
         choice = st.segmented_control(t("视图"), options, default=default, format_func=option_labels(),
                                       key=f"view:{st.session_state.session}", label_visibility="collapsed")
         choice = choice or default
+
+    with right.container(height=640, border=False, key="case-details"):
         if choice == "事实状态":
             if not last:
                 st.info(t("还没有对话。可以先点左侧「载入示例对话」。"))
