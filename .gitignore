@@ -42,3 +42,12 @@ runs/bench_v2/**/trajectories/
 # Local delivery copies and interrupted evaluation iterations
 LexFlow_Bench_v2_*/
 runs/bench_v2/*_iteration*/
+
+# Bench v2 raw per-session dumps: keep SUMMARY/config/summary/results.csv only
+runs/bench_v2/**/results.jsonl
+
+# Reproducible bench outputs (the small reports are force-added for review)
+runs/bench_v2/final/
+runs/bench_v2/_freeze/
+runs/bench_v2/inject/
+runs/bench_v2/final_api/

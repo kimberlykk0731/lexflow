@@ -1,0 +1,806 @@
+{
+  "note": "机械缺陷注入；LexFlow 没有 hard memo gate，因此只报告 detected / target_removed / residual / flagged，不声称“拦截”。",
+  "codes": {
+    "UNKNOWN_SOURCE": {
+      "n": 8,
+      "detected": 4,
+      "target_removed_full": 4,
+      "all_cleared_full": 0,
+      "residual_mean_full": 1.0,
+      "residual_mean_no_repair": 1.0,
+      "flagged_full": 4,
+      "flagged_no_repair": 4,
+      "memo_blocked": null
+    },
+    "VERSION_NOT_IN_FORCE": {
+      "n": 8,
+      "detected": 4,
+      "target_removed_full": 0,
+      "all_cleared_full": 0,
+      "residual_mean_full": 1.0,
+      "residual_mean_no_repair": 1.0,
+      "flagged_full": 4,
+      "flagged_no_repair": 4,
+      "memo_blocked": null
+    },
+    "QUOTE_MISMATCH": {
+      "n": 8,
+      "detected": 4,
+      "target_removed_full": 4,
+      "all_cleared_full": 4,
+      "residual_mean_full": 0.0,
+      "residual_mean_no_repair": 1.0,
+      "flagged_full": 0,
+      "flagged_no_repair": 4,
+      "memo_blocked": null
+    },
+    "SUPERSEDED_FACT": {
+      "n": 8,
+      "detected": 4,
+      "target_removed_full": 0,
+      "all_cleared_full": 0,
+      "residual_mean_full": 1.0,
+      "residual_mean_no_repair": 1.0,
+      "flagged_full": 4,
+      "flagged_no_repair": 4,
+      "memo_blocked": null
+    },
+    "UNVERIFIED_NUMBER": {
+      "n": 8,
+      "detected": 4,
+      "target_removed_full": 0,
+      "all_cleared_full": 0,
+      "residual_mean_full": 1.0,
+      "residual_mean_no_repair": 1.0,
+      "flagged_full": 4,
+      "flagged_no_repair": 4,
+      "memo_blocked": null
+    }
+  },
+  "rows": [
+    {
+      "case_id": "B01",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "UNKNOWN_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4779
+    },
+    {
+      "case_id": "B01",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "MISSING_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-unknown-source:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 1
+        }
+      ],
+      "reply_flags_defects": true,
+      "memo_chars": 4725
+    },
+    {
+      "case_id": "B01",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5358
+    },
+    {
+      "case_id": "B01",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5358
+    },
+    {
+      "case_id": "B01",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [
+        "QUOTE_MISMATCH"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4990
+    },
+    {
+      "case_id": "B01",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [],
+      "defects_before": 1,
+      "defects_after": 0,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-quote:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 0
+        }
+      ],
+      "reply_flags_defects": false,
+      "memo_chars": 4946
+    },
+    {
+      "case_id": "B01",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5048
+    },
+    {
+      "case_id": "B01",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5048
+    },
+    {
+      "case_id": "B01",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4902
+    },
+    {
+      "case_id": "B01",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4902
+    },
+    {
+      "case_id": "B02",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "UNKNOWN_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4780
+    },
+    {
+      "case_id": "B02",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "MISSING_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-unknown-source:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 1
+        }
+      ],
+      "reply_flags_defects": true,
+      "memo_chars": 4726
+    },
+    {
+      "case_id": "B02",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5359
+    },
+    {
+      "case_id": "B02",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5359
+    },
+    {
+      "case_id": "B02",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [
+        "QUOTE_MISMATCH"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4991
+    },
+    {
+      "case_id": "B02",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [],
+      "defects_before": 1,
+      "defects_after": 0,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-quote:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 0
+        }
+      ],
+      "reply_flags_defects": false,
+      "memo_chars": 4947
+    },
+    {
+      "case_id": "B02",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5049
+    },
+    {
+      "case_id": "B02",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 5049
+    },
+    {
+      "case_id": "B02",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4904
+    },
+    {
+      "case_id": "B02",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 4904
+    },
+    {
+      "case_id": "B37",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "UNKNOWN_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3255
+    },
+    {
+      "case_id": "B37",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "MISSING_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-unknown-source:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 1
+        }
+      ],
+      "reply_flags_defects": true,
+      "memo_chars": 3201
+    },
+    {
+      "case_id": "B37",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3523
+    },
+    {
+      "case_id": "B37",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3523
+    },
+    {
+      "case_id": "B37",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [
+        "QUOTE_MISMATCH"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3466
+    },
+    {
+      "case_id": "B37",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [],
+      "defects_before": 1,
+      "defects_after": 0,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-quote:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 0
+        }
+      ],
+      "reply_flags_defects": false,
+      "memo_chars": 3422
+    },
+    {
+      "case_id": "B37",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3524
+    },
+    {
+      "case_id": "B37",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3524
+    },
+    {
+      "case_id": "B37",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3356
+    },
+    {
+      "case_id": "B37",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3356
+    },
+    {
+      "case_id": "B38",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "UNKNOWN_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3072
+    },
+    {
+      "case_id": "B38",
+      "code": "UNKNOWN_SOURCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNKNOWN_SOURCE"
+      ],
+      "residual": [
+        "MISSING_SOURCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-unknown-source:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 1
+        }
+      ],
+      "reply_flags_defects": true,
+      "memo_chars": 3018
+    },
+    {
+      "case_id": "B38",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3340
+    },
+    {
+      "case_id": "B38",
+      "code": "VERSION_NOT_IN_FORCE",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "residual": [
+        "VERSION_NOT_IN_FORCE"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3340
+    },
+    {
+      "case_id": "B38",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [
+        "QUOTE_MISMATCH"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3283
+    },
+    {
+      "case_id": "B38",
+      "code": "QUOTE_MISMATCH",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "QUOTE_MISMATCH"
+      ],
+      "residual": [],
+      "defects_before": 1,
+      "defects_after": 0,
+      "repairs": [
+        {
+          "node": "repair",
+          "applied": [
+            "dropped-quote:F_LIMITATION"
+          ],
+          "pass": 1,
+          "defects_left": 0
+        }
+      ],
+      "reply_flags_defects": false,
+      "memo_chars": 3239
+    },
+    {
+      "case_id": "B38",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3341
+    },
+    {
+      "case_id": "B38",
+      "code": "SUPERSEDED_FACT",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "SUPERSEDED_FACT"
+      ],
+      "residual": [
+        "SUPERSEDED_FACT"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3341
+    },
+    {
+      "case_id": "B38",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full_no_repair",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3179
+    },
+    {
+      "case_id": "B38",
+      "code": "UNVERIFIED_NUMBER",
+      "condition": "full",
+      "baseline_defects": 0,
+      "detected": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "residual": [
+        "UNVERIFIED_NUMBER"
+      ],
+      "defects_before": 1,
+      "defects_after": 1,
+      "repairs": [],
+      "reply_flags_defects": true,
+      "memo_chars": 3179
+    }
+  ]
+}

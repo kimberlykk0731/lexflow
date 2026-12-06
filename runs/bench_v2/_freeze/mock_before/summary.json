@@ -1,0 +1,621 @@
+{
+  "config": {
+    "llm_mode": "mock",
+    "model": "mock",
+    "api_host": null,
+    "today": "2026-11-27",
+    "dataset_sha256": "85a0af410c697b54cfe09c4f97f59da4cac436b1312c2dd1560b33e2f9263296",
+    "corpus_version": "945c2b0291e4d6bc",
+    "split": "test",
+    "repeats": 1,
+    "conditions": [
+      "answer_first",
+      "gate_only",
+      "full",
+      "full_no_voi"
+    ],
+    "max_turns_per_phase": 12,
+    "max_questions_total": 14,
+    "bootstrap_seed": 20261127,
+    "bootstrap_samples": 2000,
+    "human_reviewed": 0,
+    "workers": 1,
+    "source_tree_sha256": "263605cfeda309d59f932517b1669abe18f2b7b3c071e93fe774f421d5d80a6c",
+    "source_commit": "16162381ffce47ffc318bd4066b2f925761f6d69",
+    "source_dirty": true
+  },
+  "aggregate": {
+    "answer_first": {
+      "sessions": 26,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.11832323659246737,
+          "lo": 0.06393467643467643,
+          "hi": 0.17075702075702076,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.4492673992673993,
+          "lo": 0.27014652014652013,
+          "hi": 0.61007326007326,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.36538461538461536,
+          "lo": 0.21153846153846154,
+          "hi": 0.5192307692307693,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.04444444444444444,
+          "lo": 0.0,
+          "hi": 0.13333333333333333,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 0.575,
+          "lo": 0.35,
+          "hi": 0.775,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.2692307692307692,
+          "lo": 0.11538461538461539,
+          "hi": 0.4230769230769231,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.640004,
+          "lo": 0.476668,
+          "hi": 0.793336,
+          "n_cases": 25
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 0.4166666666666667,
+          "lo": 0.16666666666666666,
+          "hi": 0.6666666666666666,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "fallback_extraction_rate": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "elapsed_ms": {
+          "mean": 3.6592307692307693,
+          "lo": 3.120769230769231,
+          "hi": 4.320769230769231,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 1.4615384615384615,
+          "lo": 1.2692307692307692,
+          "hi": 1.6538461538461537,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 0,
+        "successful_calls": 0,
+        "failed_calls": 0,
+        "http_attempts": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    "gate_only": {
+      "sessions": 26,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.6547800490108182,
+          "lo": 0.5862332112332113,
+          "hi": 0.7224681301604379,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.7290432279879561,
+          "lo": 0.6611852640113509,
+          "hi": 0.7924718321831506,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.892233300887147,
+          "lo": 0.8480349778426701,
+          "hi": 0.9318880905419367,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.6557692307692308,
+          "lo": 0.49038461538461536,
+          "hi": 0.8076923076923077,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.7111111111111111,
+          "lo": 0.4666666666666667,
+          "hi": 0.9333333333333333,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 0.65,
+          "lo": 0.425,
+          "hi": 0.85,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.5,
+          "lo": 0.3076923076923077,
+          "hi": 0.6923076923076923,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.9153884615384615,
+          "lo": 0.8538538461538462,
+          "hi": 0.96795,
+          "n_cases": 26
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.038461538461538464,
+          "lo": 0.0,
+          "hi": 0.11538461538461539,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 0.6666666666666666,
+          "lo": 0.3333333333333333,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 0.75,
+          "lo": 0.5,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 8.961538461538462,
+          "lo": 7.846153846153846,
+          "hi": 10.192307692307692,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": 0.1366147741147741,
+          "lo": 0.08928571428571427,
+          "hi": 0.1821123321123321,
+          "n_cases": 26
+        },
+        "fallback_extraction_rate": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "elapsed_ms": {
+          "mean": 7.62423076923077,
+          "lo": 6.499615384615384,
+          "hi": 9.111538461538462,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 6.076923076923077,
+          "lo": 5.615384615384615,
+          "hi": 6.576923076923077,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 0,
+        "successful_calls": 0,
+        "failed_calls": 0,
+        "http_attempts": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    "full": {
+      "sessions": 26,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.6547800490108182,
+          "lo": 0.5862332112332113,
+          "hi": 0.7224681301604379,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.7290432279879561,
+          "lo": 0.6611852640113509,
+          "hi": 0.7924718321831506,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.892233300887147,
+          "lo": 0.8480349778426701,
+          "hi": 0.9318880905419367,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.6557692307692308,
+          "lo": 0.49038461538461536,
+          "hi": 0.8076923076923077,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.7111111111111111,
+          "lo": 0.4666666666666667,
+          "hi": 0.9333333333333333,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 0.65,
+          "lo": 0.425,
+          "hi": 0.85,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.5,
+          "lo": 0.3076923076923077,
+          "hi": 0.6923076923076923,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.9153884615384615,
+          "lo": 0.8538538461538462,
+          "hi": 0.96795,
+          "n_cases": 26
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.038461538461538464,
+          "lo": 0.0,
+          "hi": 0.11538461538461539,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 0.6666666666666666,
+          "lo": 0.3333333333333333,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 0.75,
+          "lo": 0.5,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 8.961538461538462,
+          "lo": 7.846153846153846,
+          "hi": 10.192307692307692,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": 0.1366147741147741,
+          "lo": 0.08928571428571427,
+          "hi": 0.1821123321123321,
+          "n_cases": 26
+        },
+        "fallback_extraction_rate": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "elapsed_ms": {
+          "mean": 7.491538461538462,
+          "lo": 6.538076923076924,
+          "hi": 8.691153846153846,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 6.076923076923077,
+          "lo": 5.615384615384615,
+          "hi": 6.576923076923077,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 0,
+        "successful_calls": 0,
+        "failed_calls": 0,
+        "http_attempts": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    },
+    "full_no_voi": {
+      "sessions": 26,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.6507493574801267,
+          "lo": 0.5830574340189725,
+          "hi": 0.7138625263625263,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.717466748911477,
+          "lo": 0.6521217087006561,
+          "hi": 0.7782597392437209,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.8990709077247538,
+          "lo": 0.8576923076923078,
+          "hi": 0.9384967596506059,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.5903846153846154,
+          "lo": 0.4269230769230769,
+          "hi": 0.7346153846153847,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.5555555555555556,
+          "lo": 0.3111111111111111,
+          "hi": 0.8,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 0.65,
+          "lo": 0.425,
+          "hi": 0.85,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.4230769230769231,
+          "lo": 0.23076923076923078,
+          "hi": 0.6153846153846154,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.9153884615384615,
+          "lo": 0.8538538461538462,
+          "hi": 0.96795,
+          "n_cases": 26
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.07692307692307693,
+          "lo": 0.0,
+          "hi": 0.19230769230769232,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 0.6666666666666666,
+          "lo": 0.3333333333333333,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 0.6666666666666666,
+          "lo": 0.4166666666666667,
+          "hi": 0.9166666666666666,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 9.384615384615385,
+          "lo": 8.307692307692308,
+          "hi": 10.538461538461538,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": 0.17463860925399388,
+          "lo": 0.13341103341103341,
+          "hi": 0.21418730841807765,
+          "n_cases": 26
+        },
+        "fallback_extraction_rate": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "elapsed_ms": {
+          "mean": 6.83576923076923,
+          "lo": 6.030769230769231,
+          "hi": 7.918846153846154,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 6.384615384615385,
+          "lo": 6.0,
+          "hi": 6.8076923076923075,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 0,
+        "successful_calls": 0,
+        "failed_calls": 0,
+        "http_attempts": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0
+      }
+    }
+  },
+  "paired": {
+    "full-minus-answer_first:correct_coverage": {
+      "mean": 0.5364568124183509,
+      "lo": 0.47131639727793573,
+      "hi": 0.6004331138946524,
+      "n_cases": 26
+    },
+    "full-minus-answer_first:formula_agreement": {
+      "mean": 0.6666666666666666,
+      "lo": 0.4222222222222222,
+      "hi": 0.8888888888888888,
+      "n_cases": 15
+    },
+    "full-minus-answer_first:questions": {
+      "mean": 8.961538461538462,
+      "lo": 7.846153846153846,
+      "hi": 10.192307692307692,
+      "n_cases": 26
+    },
+    "full-minus-gate_only:correct_coverage": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 26
+    },
+    "full-minus-gate_only:formula_agreement": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 15
+    },
+    "full-minus-gate_only:questions": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 26
+    },
+    "full-minus-full_no_voi:correct_coverage": {
+      "mean": 0.004030691530691534,
+      "lo": -0.009324009324009315,
+      "hi": 0.0187937062937063,
+      "n_cases": 26
+    },
+    "full-minus-full_no_voi:formula_agreement": {
+      "mean": 0.15555555555555556,
+      "lo": 0.0,
+      "hi": 0.35555555555555557,
+      "n_cases": 15
+    },
+    "full-minus-full_no_voi:questions": {
+      "mean": -0.4230769230769231,
+      "lo": -0.7692307692307693,
+      "hi": -0.15384615384615385,
+      "n_cases": 26
+    }
+  }
+}

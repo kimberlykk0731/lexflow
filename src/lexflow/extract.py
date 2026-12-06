@@ -194,6 +194,7 @@ class Extractor:
         self.llm = llm
         self.today = today or date.today()
         self.last_source = "rules"
+        self.last_rejected: list[str] = []
         self.usage = {"prompt": 0, "completion": 0, "calls": 0}
 
     def extract(self, text: str, facts: dict,
@@ -766,6 +767,7 @@ class Extractor:
                precision: dict | None = None) -> dict:
         clean_facts: dict = {}
         clean_corr: dict = {}
+        self.last_rejected = []
         for target, raw_map in ((clean_facts, facts), (clean_corr, corrections)):
             for key, raw in (raw_map or {}).items():
                 f = self.schema.field(ctype, key) if ctype else None
@@ -775,6 +777,11 @@ class Extractor:
                     continue
                 value = self.schema.normalize(f, raw)
                 if value in (None, ""):
+                    # An unknown enum is dropped (not coerced to the last
+                    # option); record it so the gate can re-ask and eval can
+                    # report normalization_rejected.
+                    if f.type == "enum":
+                        self.last_rejected.append(key)
                     continue
                 target[key] = value
         return {"case_type": ctype, "facts": clean_facts, "corrections": clean_corr,

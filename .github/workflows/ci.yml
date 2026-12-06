@@ -1,0 +1,32 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  mock-check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # The core system is stdlib-only.  Optional export/UI dependencies are
+      # deliberately not installed: those tests skip instead of failing.
+      - name: Unit tests, case validation, verifier injection
+        run: make check
+      - name: Mock condition matrix (no API key, no network)
+        run: make eval
+      - name: Artifacts exist
+        run: |
+          test -s runs/bench_v2/final/SUMMARY.md
+          test -s runs/bench_v2/final/summary.json
+          test -s runs/bench_v2/final/config.json
+          python3 -c "import json;c=json.load(open('runs/bench_v2/final/config.json'));assert c['llm_mode']=='mock';assert c['human_review']['status']=='pending'"
+      - name: Whitespace check
+        run: git diff --check

@@ -264,7 +264,10 @@ class ElementSchema:
                 core = re.sub(r"[（(].*?[）)]", "", opt)
                 if core and core in text:
                     return opt
-            return field.options[-1]
+            # Do not coerce an unrecognized value to the last option: that can
+            # silently turn "not sure" into a substantive fact (e.g. notice_30d
+            # -> "都没有").  Treat it as missing and let the gate ask again.
+            return None
         return text
 
 

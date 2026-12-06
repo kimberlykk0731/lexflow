@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import math
+import random
 import re
+import statistics
 from collections import Counter
 
 UNKNOWN = (None, "", "不清楚", "记不清", "不知道", "说不清")
@@ -123,3 +125,19 @@ def revision_score(before: dict, after: dict, gold_after: list[dict], corrected:
             "affected_outcomes_ok": all(r["ok"] for r in affected) if affected else None,
             "unaffected_checks": len(unchanged),
             "unaffected_preserved": all(r["ok"] for r in unchanged) if unchanged else None}
+
+
+def ci(values, seed: int = 20261127, bootstrap: int = 2000) -> dict:
+    """Case-cluster bootstrap CI for a list of per-case values.
+
+    ``values`` is one number per case (repeats already averaged), so resampling
+    cases preserves within-case correlation.
+    """
+    values = [float(v) for v in values if v is not None]
+    if not values:
+        return {"mean": None, "lo": None, "hi": None, "n_cases": 0}
+    rng = random.Random(seed)
+    means = sorted(statistics.mean(rng.choices(values, k=len(values)))
+                   for _ in range(bootstrap))
+    return {"mean": statistics.mean(values), "lo": means[int(0.025 * (bootstrap - 1))],
+            "hi": means[int(0.975 * (bootstrap - 1))], "n_cases": len(values)}

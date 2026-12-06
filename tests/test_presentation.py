@@ -105,13 +105,19 @@ class TestEnglishPresentation(unittest.TestCase):
             self.assertEqual(ui(zh, "en"), en)
 
     def test_english_exports_do_not_add_chinese_page_labels(self):
-        from docx import Document
+        try:
+            from docx import Document
+        except ImportError:  # optional export dependency
+            self.skipTest("python-docx is not installed")
         text = "# Legal opinion\n\nEmployment start date: 2022-08-01.\nSalary: CNY 15,000."
         doc = Document(io.BytesIO(export_docx(text, language="en")))
         footer = " ".join(p.text for p in doc.sections[0].footer.paragraphs)
         self.assertIn("Page", footer)
         self.assertFalse(CJK.search(footer))
-        pdf = export_pdf(text, language="en")
+        try:
+            pdf = export_pdf(text, language="en")
+        except ImportError:  # optional export dependency
+            self.skipTest("reportlab is not installed")
         self.assertTrue(pdf.startswith(b"%PDF"))
 
 

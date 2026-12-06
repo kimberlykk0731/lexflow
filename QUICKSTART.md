@@ -36,8 +36,8 @@ python3 -m venv .venv
 
 ```bash
 PYTHONPATH=src python3 -m lexflow.cli demo --with-tort
-PYTHONPATH=src python3 eval/run_evals.py          # 12 案例 × 4 配置
-PYTHONPATH=src python3 -m unittest discover -s tests -v
+make check                                        # 测试 + 案例校验 + 注入实验
+make eval                                         # 26 例 × 4 条件（mock）
 ```
 
 ### 接真实 DeepSeek（可选）

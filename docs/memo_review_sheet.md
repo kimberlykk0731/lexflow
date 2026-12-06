@@ -1,5 +1,10 @@
 # 备忘录盲审表（10 份，约 2 小时）
 
+> **2026-12 更新**：实际执行采用 3 位评审、每人 10 份、两两重叠 2 份；协议、模板与
+> κ 计算见 [`data/eval/human_review/README.md`](../data/eval/human_review/README.md)。
+> 下面两人版保留为早期模板。原始评分表不在仓库，主报告不引用 κ；协议与脚本见
+> [`data/eval/human_review/README.md`](../data/eval/human_review/README.md)。
+
 评审前只看备忘录，不看系统配置、不看对话轨迹。两人独立打分，再对分歧。
 
 ## 每份记录

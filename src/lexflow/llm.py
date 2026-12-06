@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass
 
-from .config import LLMConfig
+from .config import Budget, BudgetExceeded, LLMConfig
 
 
 @dataclass
@@ -130,6 +130,47 @@ class OpenAICompatLLM(BaseLLM):
                 last_error = f"{type(exc).__name__}: {exc}"
                 time.sleep(1.5 * (attempt + 1))
         return LLMResult(text="", ok=False, model=self.cfg.model, error=last_error, attempts=3)
+
+
+class BudgetedLLM(BaseLLM):
+    """Count every model call in a turn and stop at ``max_llm_calls``.
+
+    The wrapper is transparent for everything else (``enabled``, ``events``,
+    audit bookkeeping), so the agent can keep one reference to it while the
+    extractor, router and composer are constructed once.
+    """
+
+    def __init__(self, inner: BaseLLM, budget: Budget | None = None):
+        self.inner = inner
+        self.budget = budget or Budget()
+        self.calls = 0
+        self.exhausted = False
+
+    @property
+    def name(self) -> str:  # type: ignore[override]
+        return getattr(self.inner, "name", "base")
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.inner.enabled)
+
+    def reset(self) -> None:
+        self.calls = 0
+        self.exhausted = False
+
+    def complete(self, messages: list[dict], temperature: float | None = None,
+                 max_tokens: int | None = None) -> LLMResult:
+        limit = max(0, int(self.budget.max_llm_calls))
+        if self.calls >= limit:
+            self.exhausted = True
+            raise BudgetExceeded("llm_calls", limit)
+        self.calls += 1
+        return self.inner.complete(messages, temperature=temperature, max_tokens=max_tokens)
+
+    def __getattr__(self, item: str):
+        # Transparently expose ``events`` / audit fields owned by the wrapped
+        # backend.  ``__getattr__`` only runs for attributes not found above.
+        return getattr(self.inner, item)
 
 
 def build_llm(cfg: LLMConfig | None = None, *, strict: bool = False) -> BaseLLM:

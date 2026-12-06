@@ -24,6 +24,10 @@ CASES = ROOT / "data" / "eval" / "scripted_cases.json"
 CONDITIONS = {
     "answer_first": dict(use_gate=False, use_verify=False, use_repair=False),
     "gate_only": dict(use_gate=True, use_verify=False, use_repair=False),
+    # Same switches as verify_only; kept as separate names because one is the
+    # "verification" arm and the other is the "no repair" arm of the matrix.
+    "verify_only": dict(use_gate=True, use_verify=True, use_repair=False),
+    "full_no_repair": dict(use_gate=True, use_verify=True, use_repair=False),
     "full": dict(use_gate=True, use_verify=True, use_repair=True, use_revision=True),
     "full_no_revision": dict(use_gate=True, use_verify=True, use_repair=True,
                              use_revision=False),

@@ -1,6 +1,11 @@
-# LexFlow Bench v2.0.1 实施与评测报告
+# LexFlow Bench v2.0.1 实施与评测报告（历史记录）
 
 日期：2026-11-27。上游基线：`f8db186b0bc597b1c7eab64b3094cd70103190fc`。
+
+> **2026-12 更新**：本文件记录 v2.0.1 的历史运行（312 会话、4 条件）。当前口径以
+> [`README.md`](../README.md#当前口径2026-12) 与 `runs/bench_v2/final/SUMMARY.md` 为准；
+> 本轮 harness/评测改造见文末“2026-12 本轮改动”。旧表的 107 测试数、99.3% 复测等
+> 不再作为当前结论。
 
 ## 已完成的工作
 
@@ -95,3 +100,70 @@ v2.0.1将B36开场补明为劳动仲裁/劳动诉讼，修正原泛称“仲裁/
 测试结果：70项unittest通过；原有12案例回归完成；缺少API Key的API运行正确拒绝启动，并且没有生成伪API结果。
 
 主要依据入口：劳动合同法（市场监管总局公开文本）、最高人民法院劳动争议解释（一）、司法部国家行政法规库、企业职工带薪年休假实施办法。具体URL与假设保存在每张案例卡；引用URL不等于完成律师复核。
+
+
+---
+
+## 2026-12 本轮改动（harness + evaluation）
+
+本轮目标不是扩大项目，而是把**编排**和**评测**做扎实：行为冻结、阶段可测、预算/幂等/缓存正确、
+gate/verify/repair/VOI/LLM 的效应能分开报告。
+
+**编排**
+
+- `ConsultationAgent.handle()` 从单函数拆成 `route → intake → gate → research → verify → memo`
+  六个 stage；stage 只读写 `TurnContext`，返回 `StageResult`，`trace` 记录
+  `{stage, action, elapsed_ms, request_id, keys}`。
+- `ToolBox._dispatch` 的 if-chain 换成 `ToolRegistry`（8 个 `ToolSpec`，声明 required/optional）；
+  未知工具、缺参、多参返回结构化的 `unknown_tool` / `invalid_args`，不再抛 `TypeError`。
+- `Budget` 真正执行：`max_llm_calls` 由 `BudgetedLLM` 在**每个**模型调用点计数，
+  `max_repairs` 约束 repair 循环，`max_tool_calls` 保留；耗尽返回
+  `StageResult(error="budget_exhausted")` 或有限答案，不崩溃。
+- `request_id` 幂等：`turns` 加 `request_id` 列 + `(session, request_id)` 唯一索引；
+  重复请求直接回放 trace，不重复写 facts/turns。同一 session 用 `RLock` 串行。
+- 缓存 key 与失效都按 session 作用域；`invalidate` 只删除本 session 的依赖条目。
+- 文档入口走冲突逻辑：材料值与用户陈述不同则记录 `conflicts`，保留材料值并在 memo 中提示；
+  文档变更也会触发失效。
+- 错误码：`route_error / extract_error / gate_error / tool_error / budget_exhausted /
+  verify_error / memo_error / internal_error`，写进 `metrics.error_code`。
+
+**行为冻结**
+
+- 重构前先跑 26 例 × 4 条件，保存 `runs/bench_v2/_freeze/mock_before/snapshot.json`
+  （status/claims/questions/coverage/amount/deadline/illegal/verification defects）。
+- 重构后同命令重跑，`eval/snapshot.py diff` 结果 **0 changes / 0 regressions**。
+
+**评测**
+
+- 条件矩阵增加 `full_no_repair` / `verify_only`；主表、配对差值、按请求权、按阶段、
+  失败分类、成本/延迟、缓存、核验干预、模型归因（TBD）分层报告。
+- `config.json` 增加 Python/平台、corpus/elements/cases SHA-256、git commit/dirty、
+  started/finished/duration、`human_review: pending`；`--freeze` 在脏工作区拒绝正式结果。
+- 新增 20 个注入探针（4 例 × 5 类缺陷 × full/no_repair 两臂）；只报告
+  detected / target_removed / residual / flagged，不声称 hard gate 拦截。
+- `make check` = unittest + validate_cases + verify_bench；`make eval` = mock 26 例 ×
+  4 条件；CI 只跑 mock，不调用付费 API。
+
+**未做（明确不在本轮范围）**
+
+- 协商解除 proposer（L3）：需要新增 schema 字段，记为 known limitation。
+- hard memo gate：现在只“标记缺陷”，不阻断备忘录。
+- 人工盲审 / 律师签字 / Cohen's kappa：`human_review` 保持 `pending`。
+- 外部 benchmark 正式跑分、真实当事人对话、新法律领域、模型训练、新 UI。
+- API vs mock 归因：无 key 时标 `TBD`，不编造模型收益。
+
+
+### 人工评审与外部评测口径（2026-12 补充）
+
+- **人工盲审协议**：协议固定为 3 位评审 × 每人 10 份备忘录，两两重叠 2 份，每份 5 个
+  二值维度（结论可追溯 / 事实与假设分离 / 缺口诚实 / 时效与版本 / 可读性），
+  即 3 对 × 2 份 × 5 项 = 30 个配对判断。协议、模板与计算见
+  `data/eval/human_review/` 与 `eval/human_review.py`；原始评分表不在仓库，
+  `human_review.status = pending`，主报告不引用 κ 数字。
+- **外部评测**：`external/dlawbench/` 与 `runs/external/` 是既有的 DLawBench adapted run
+  （30 个中文案例 × 3 策略 = 90 sessions）。它是通用中文法律咨询，30 例中只有 2 例劳动争议；
+  full 的 Elicitation = 0.462、Resolution = 0.538，**不是 90%+，也不是官方 leaderboard**。
+  `make external-check` 校验既有 run，`make external-smoke` 做 2 例冒烟。
+- **90%+ 的来源澄清**：99.3% 是 `runs/bench_v2/api_test_revised/` 的 API 回归复测
+  （26 个合成案例 × 3 表达，not held-out；2026-11-27 历史运行，当前提交未重跑）；90.33% 是 TravelAgent 的另一个项目；
+  DLawBench adapted 的 full Elicitation 是 46.2%。三者不能混写。

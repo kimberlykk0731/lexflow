@@ -81,6 +81,8 @@ def run_case(case, condition, corpus, schema, llm, today, *, variant=0, max_turn
     try:
         first = handle(case["opening_variants"][variant % len(case["opening_variants"])], "initial")
         initial_route = copy.deepcopy(first.route)
+        opening_scores = fact_scores(active_facts(first.facts), dict(client.disclosed),
+                                     client.hidden, case["critical"])
         first = follow(first, "initial")
         first_snapshot = copy.deepcopy(first.to_dict())
         first_facts = active_facts(first.facts)
@@ -108,6 +110,11 @@ def run_case(case, condition, corpus, schema, llm, today, *, variant=0, max_turn
         scores["outcome_all_correct"] = all(r["ok"] for r in applicable) if applicable else None
         scores["completed"] = final.status == "answered"
         scores["first_correct_coverage"] = first_scores["correct_coverage"]
+        # Per-stage progress: coverage measured at the opening, after the gate,
+        # and how many questions it took to get there.
+        scores["coverage_after_opening"] = opening_scores["correct_coverage"]
+        scores["coverage_after_gate"] = scores["correct_coverage"]
+        scores["questions_to_complete"] = len(question_keys)
         # Explicitly a structural proxy, not a semantic legal-advice judgment.
         scores["premature_unqualified_memo_proxy"] = bool(first.status == "answered" and
             first_scores["missing_or_wrong_critical"] and not first.analysis.get("gaps"))
@@ -129,6 +136,35 @@ def run_case(case, condition, corpus, schema, llm, today, *, variant=0, max_turn
         usage = audit.summary()
         scores["fallback_extractions"] = sum(source != "llm" for source in extraction_sources) if audit.enabled else 0
         scores["fallback_extraction_rate"] = ratio(scores["fallback_extractions"], len(extraction_sources)) if audit.enabled else None
+        scores["verification_defect_count"] = len(verification["defects"]) if verification["checked"] else None
+        scores["runtime_verification_defects"] = len(
+            (final.verification or {}).get("defects") or [])
+
+        # Harness-side telemetry: cache, budgets, stage latency, error codes.
+        metrics_rows = [(rec.get("result") or {}).get("metrics") or {} for rec in records]
+        scores["cache_hits"] = sum(int(m.get("cache_hits") or m.get("cached_tools") or 0)
+                                   for m in metrics_rows)
+        scores["cache_misses"] = sum(int(m.get("cache_misses") or 0) for m in metrics_rows)
+        scores["cache_invalidated"] = sum(int((rec.get("result") or {}).get("invalidated_cache") or 0)
+                                          for rec in records)
+        scores["llm_calls_used"] = sum(int(m.get("llm_calls_used") or 0) for m in metrics_rows)
+        scores["tool_calls_used"] = sum(int(m.get("tool_calls_used") or 0) for m in metrics_rows)
+        scores["budget_exhausted"] = any(bool(m.get("budget_exhausted")) for m in metrics_rows)
+        scores["cited_in_top5_rate"] = (
+            (final.metrics or {}).get("cited_in_top5_rate")
+            if isinstance(final.metrics, dict) else None)
+        error_codes = sorted({str(m.get("error_code")) for m in metrics_rows
+                              if m.get("error_code")})
+        stage_ms: dict[str, float] = {}
+        for rec in records:
+            for entry in (rec.get("result") or {}).get("trace") or []:
+                if entry.get("node") == "stage" and entry.get("stage"):
+                    stage_ms[entry["stage"]] = round(
+                        stage_ms.get(entry["stage"], 0.0) + float(entry.get("elapsed_ms") or 0), 2)
+        scores["stages_executed"] = len({e.get("stage") for rec in records
+                                         for e in ((rec.get("result") or {}).get("trace") or [])
+                                         if e.get("node") == "stage"})
+
         failures = []
         if final.status != "answered":
             failures.append("budget_exhausted" if final.status == "asked" else f"route_{final.status}")
@@ -140,6 +176,19 @@ def run_case(case, condition, corpus, schema, llm, today, *, variant=0, max_turn
             failures.append("reference_disagreement")
         if usage["failed_calls"] or scores["fallback_extractions"]:
             failures.append("api_failure_or_extraction_fallback")
+        taxonomy = set(error_codes)
+        if final.status != "answered" and not taxonomy:
+            taxonomy.add("budget_exhausted" if final.status == "asked" else f"route_{final.status}")
+        if not scores["claim_exact"]:
+            taxonomy.add("route_error")
+        if scores["missing_or_wrong_critical"]:
+            taxonomy.add("extract_error")
+        if any(r["ok"] is False for r in assertions):
+            taxonomy.add("rule_error")
+        if usage["failed_calls"] or scores["fallback_extractions"]:
+            taxonomy.add("llm_error")
+        if scores["runtime_verification_defects"]:
+            taxonomy.add("verify_error")
         return {"case_id": case["id"], "split": case["split"], "primary_claim": case["primary_claim"],
                 "condition": condition, "variant": variant, "status": final.status,
                 "scores": scores, "assertions": assertions, "revision": revision,
@@ -147,7 +196,11 @@ def run_case(case, condition, corpus, schema, llm, today, *, variant=0, max_turn
                 "initial_route": initial_route, "first_scores": first_scores,
                 "first_disclosed_facts": first_disclosed, "first_question_keys": first_question_keys,
                 "disclosed_facts": client.disclosed, "active_facts": final_facts,
+                "analysis": final.analysis, "verification": final.verification,
+                "memo_head": (final.memo or "")[:600],
                 "offline_verification": verification, "failures": failures,
+                "failure_taxonomy": sorted(taxonomy), "error_codes": error_codes,
+                "stage_ms": stage_ms,
                 "model_calls": audit.events, "trajectory": records}
     finally:
         store.close()

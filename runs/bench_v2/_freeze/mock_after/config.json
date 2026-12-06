@@ -1,0 +1,38 @@
+{
+  "llm_mode": "mock",
+  "model": "mock",
+  "api_host": null,
+  "today": "2026-11-27",
+  "dataset_sha256": "85a0af410c697b54cfe09c4f97f59da4cac436b1312c2dd1560b33e2f9263296",
+  "cases_sha256": "85a0af410c697b54cfe09c4f97f59da4cac436b1312c2dd1560b33e2f9263296",
+  "corpus_sha256": "945c2b0291e4d6bc3ef9f92166ed32fcc17b83ed6f4a4913cf1f56aa24f4e900",
+  "elements_sha256": "466b47dbda63d7a79b81f8091d89b2a6a1dd96c1f76e5143d3c3901ad7dc69ff",
+  "corpus_version": "945c2b0291e4d6bc",
+  "split": "test",
+  "repeats": 1,
+  "conditions": [
+    "answer_first",
+    "gate_only",
+    "full",
+    "full_no_voi"
+  ],
+  "max_turns_per_phase": 12,
+  "max_questions_total": 14,
+  "bootstrap_seed": 20261127,
+  "bootstrap_samples": 2000,
+  "human_reviewed": 0,
+  "human_review": {
+    "status": "pending",
+    "reviewers": null,
+    "kappa": null
+  },
+  "workers": 1,
+  "python_version": "3.13.5",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "started_at": "2026-12-06T13:50:41+00:00",
+  "source_tree_sha256": "564a3e9ffb4a437df8327121f145d0852d05171c3fedf772ceaba6a1f47651a8",
+  "source_commit": "16162381ffce47ffc318bd4066b2f925761f6d69",
+  "source_dirty": true,
+  "finished_at": "2026-12-06T13:50:42+00:00",
+  "duration_sec": 1.0
+}

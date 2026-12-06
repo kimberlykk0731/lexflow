@@ -71,9 +71,29 @@ class LLMConfig:
         return self.mode.lower() in {"api", "openai", "deepseek", "qwen"} and bool(self.api_key)
 
 
+class BudgetExceeded(RuntimeError):
+    """Raised when a per-turn resource ceiling is hit.
+
+    The agent converts this into a structured ``budget_exhausted`` result
+    instead of letting a long session run away or crash.
+    """
+
+    def __init__(self, resource: str, limit: int, detail: str = ""):
+        self.resource = resource
+        self.limit = limit
+        self.detail = detail
+        message = f"{resource} budget exhausted ({limit})"
+        super().__init__(message + (f": {detail}" if detail else ""))
+
+
 @dataclass
 class Budget:
-    """Per-session resource ceilings, also used to keep ablations comparable."""
+    """Per-session resource ceilings, also used to keep ablations comparable.
+
+    ``max_llm_calls`` counts *every* model call site (extraction, routing,
+    question rewrite, plain-language note, history explanation).  ``max_repairs``
+    bounds the verify→repair loop.  ``max_tool_calls`` bounds executed tools.
+    """
 
     max_questions: int = 14
     max_tool_calls: int = 40

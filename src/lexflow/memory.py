@@ -1,14 +1,30 @@
 """Persistent, versioned case memory and a dependency-aware tool cache."""
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import sqlite3
+import threading
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass, field, asdict
 from pathlib import Path
 
 from .config import corpus_version
+
+
+def _synchronized(method):
+    """Serialize access to the single sqlite connection across sessions.
+
+    Different sessions may *run* in parallel; each database call is still
+    short and protected, which avoids ``InterfaceError`` on the shared handle.
+    """
+    @functools.wraps(method)
+    def wrapper(self, *args, **kwargs):
+        with self._db_lock:
+            return method(self, *args, **kwargs)
+    return wrapper
 
 
 @dataclass
@@ -142,9 +158,13 @@ class MemoryStore:
         self.use_memory = memory
         if self.path != ":memory:":
             Path(self.path).expanduser().parent.mkdir(parents=True, exist_ok=True)
+        self._db_lock = threading.RLock()
         self.db = sqlite3.connect(self.path, check_same_thread=False)
         self.db.execute("PRAGMA journal_mode=WAL")
         self._schema()
+        self._migrate()
+        self._locks: dict[str, threading.RLock] = {}
+        self._locks_guard = threading.Lock()
 
     def _schema(self) -> None:
         self.db.executescript("""
@@ -171,7 +191,37 @@ class MemoryStore:
         """)
         self.db.commit()
 
+    @_synchronized
+    def _migrate(self) -> None:
+        """Additive migrations only: no table is dropped or rewritten.
+
+        ``turns.request_id`` makes a request idempotent; ``tool_cache.session``
+        scopes cache entries so one consultation cannot invalidate another.
+        """
+        turn_cols = {row[1] for row in self.db.execute("PRAGMA table_info(turns)")}
+        if "request_id" not in turn_cols:
+            self.db.execute("ALTER TABLE turns ADD COLUMN request_id TEXT")
+        self.db.execute(
+            "CREATE UNIQUE INDEX IF NOT EXISTS idx_turns_request "
+            "ON turns(session, request_id) WHERE request_id IS NOT NULL")
+        cache_cols = {row[1] for row in self.db.execute("PRAGMA table_info(tool_cache)")}
+        if "session" not in cache_cols:
+            self.db.execute("ALTER TABLE tool_cache ADD COLUMN session TEXT")
+        self.db.execute(
+            "CREATE INDEX IF NOT EXISTS idx_tool_cache_session ON tool_cache(session)")
+        self.db.commit()
+
+    # -------------------------------------------------------------- locks
+    @contextmanager
+    def session_lock(self, session: str):
+        """Serialize turns of one session; different sessions stay parallel."""
+        with self._locks_guard:
+            lock = self._locks.setdefault(session, threading.RLock())
+        with lock:
+            yield
+
     # -------------------------------------------------------------- state
+    @_synchronized
     def load(self, session: str, case_type: str = "") -> CaseState:
         if self.use_memory:
             row = self.db.execute(
@@ -180,6 +230,7 @@ class MemoryStore:
                 return CaseState.from_dict(json.loads(row[0]))
         return CaseState(session=session, case_type=case_type)
 
+    @_synchronized
     def save(self, state: CaseState) -> None:
         if not self.use_memory:
             return
@@ -188,6 +239,7 @@ class MemoryStore:
             (state.session, json.dumps(state.to_dict(), ensure_ascii=False), time.time()))
         self.db.commit()
 
+    @_synchronized
     def log_fact(self, state: CaseState, fact: Fact) -> None:
         if not self.use_memory:
             return
@@ -198,17 +250,41 @@ class MemoryStore:
              fact.superseded_by, time.time()))
         self.db.commit()
 
-    def log_turn(self, session: str, turn: int, role: str, content: str, meta: dict | None = None) -> None:
-        self.db.execute("INSERT INTO turns VALUES (?,?,?,?,?,?)",
-                        (session, turn, role, content,
-                         json.dumps(meta or {}, ensure_ascii=False), time.time()))
+    @_synchronized
+    def log_turn(self, session: str, turn: int, role: str, content: str,
+                 meta: dict | None = None, request_id: str | None = None) -> None:
+        # Only the assistant row carries the idempotency key; the user row
+        # shares the turn number and keeps the key in its meta payload.
+        self.db.execute(
+            "INSERT INTO turns(session,turn,role,content,meta,ts,request_id) "
+            "VALUES (?,?,?,?,?,?,?)",
+            (session, turn, role, content,
+             json.dumps(meta or {}, ensure_ascii=False), time.time(),
+             request_id if role == "assistant" else None))
         self.db.commit()
 
+    @_synchronized
+    def find_result(self, session: str, request_id: str) -> dict | None:
+        """Return the stored TurnResult payload for an already-seen request."""
+        if not request_id:
+            return None
+        row = self.db.execute(
+            "SELECT turn FROM turns WHERE session=? AND request_id=? AND role='assistant' "
+            "ORDER BY rowid DESC LIMIT 1", (session, request_id)).fetchone()
+        if not row:
+            return None
+        trace = self.db.execute(
+            "SELECT payload FROM traces WHERE session=? AND turn=? ORDER BY rowid DESC LIMIT 1",
+            (session, row[0])).fetchone()
+        return json.loads(trace[0]) if trace else None
+
+    @_synchronized
     def log_trace(self, session: str, turn: int, payload: dict) -> None:
         self.db.execute("INSERT INTO traces VALUES (?,?,?,?)",
                         (session, turn, json.dumps(payload, ensure_ascii=False), time.time()))
         self.db.commit()
 
+    @_synchronized
     def history(self, session: str) -> list[dict]:
         rows = self.db.execute(
             "SELECT turn, role, content, meta FROM turns WHERE session=? ORDER BY rowid",
@@ -216,22 +292,26 @@ class MemoryStore:
         return [{"turn": r[0], "role": r[1], "content": r[2], "meta": json.loads(r[3] or "{}")}
                 for r in rows]
 
+    @_synchronized
     def save_session(self, session: str, today: str) -> None:
         self.db.execute("INSERT OR REPLACE INTO session_info VALUES (?,?)",
                         (session, today))
         self.db.commit()
 
+    @_synchronized
     def session_date(self, session: str, default: str = "2026-11-18") -> str:
         row = self.db.execute("SELECT today FROM session_info WHERE session=?",
                               (session,)).fetchone()
         return row[0] if row else default
 
+    @_synchronized
     def session_exists(self, session: str) -> bool:
         return self.db.execute(
             "SELECT 1 FROM case_state WHERE session=? UNION ALL "
             "SELECT 1 FROM session_info WHERE session=? LIMIT 1",
             (session, session)).fetchone() is not None
 
+    @_synchronized
     def list_sessions(self) -> list[dict]:
         # Legacy consultations already have state/turns/traces, so no data rewrite
         # is needed to make them visible in the history picker.
@@ -245,17 +325,20 @@ class MemoryStore:
                  "title": " ".join((opening or "未命名咨询").split())[:40],
                  "today": self.session_date(sid)} for sid, ts, opening in rows]
 
+    @_synchronized
     def last_result(self, session: str) -> dict | None:
         row = self.db.execute(
             "SELECT payload FROM traces WHERE session=? ORDER BY rowid DESC LIMIT 1",
             (session,)).fetchone()
         return json.loads(row[0]) if row else None
 
+    @_synchronized
     def next_turn(self, session: str) -> int:
         row = self.db.execute("SELECT MAX(turn) FROM turns WHERE session=?",
                               (session,)).fetchone()
         return (row[0] or 0) + 1
 
+    @_synchronized
     def recent_history(self, session: str, limit: int = 8,
                        max_chars: int = 10000) -> list[dict]:
         """A bounded chronological prompt window; the full log stays on disk."""
@@ -274,6 +357,7 @@ class MemoryStore:
             remaining -= len(content)
         return list(reversed(selected))
 
+    @_synchronized
     def prepare_request(self, session: str, text: str, force_memo: bool = False,
                         skip_keys: list[str] | None = None) -> None:
         row = self.db.execute("SELECT payload FROM case_state WHERE session=?", (session,)).fetchone()
@@ -282,6 +366,7 @@ class MemoryStore:
                          text, int(force_memo), json.dumps(skip_keys or [])))
         self.db.commit()
 
+    @_synchronized
     def rewind_request(self, session: str) -> dict:
         """Undo only the latest request before retrying, avoiding duplicate turns."""
         row = self.db.execute("SELECT turn,state,text,force_memo,skip_keys FROM request_backup WHERE session=?",
@@ -306,11 +391,13 @@ class MemoryStore:
                 self.db.execute("DELETE FROM case_state WHERE session=?", (session,))
         return {"text": text, "force_memo": bool(forced), "skip_keys": json.loads(skip_json)}
 
+    @_synchronized
     def draft(self, session: str, kind: str) -> dict | None:
         row = self.db.execute("SELECT content,source_hash FROM document_drafts WHERE session=? AND kind=?",
                               (session, kind)).fetchone()
         return {"content": row[0], "source_hash": row[1]} if row else None
 
+    @_synchronized
     def save_draft(self, session: str, kind: str, content: str, source_hash: str) -> None:
         self.db.execute("INSERT OR REPLACE INTO document_drafts VALUES (?,?,?,?)",
                         (session, kind, content, source_hash))
@@ -319,20 +406,25 @@ class MemoryStore:
     # -------------------------------------------------------------- cache
     @staticmethod
     def cache_key(tool: str, args: dict, deps: list[str], state: CaseState) -> str:
+        # Session is part of the key: two consultations never read each
+        # other's derived results even when the arguments coincide.
         dep_values = {k: state.value(k) for k in sorted(deps)}
-        raw = json.dumps([corpus_version(), tool, args, dep_values], sort_keys=True,
-                         ensure_ascii=False)
+        raw = json.dumps([state.session, corpus_version(), tool, args, dep_values],
+                         sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(raw.encode()).hexdigest()
 
+    @_synchronized
     def cache_get(self, key: str, state: CaseState) -> dict | None:
         if not self.use_cache:
             return None
         row = self.db.execute(
-            "SELECT payload, expires, deps, state_revision FROM tool_cache WHERE key=?",
+            "SELECT payload, expires, deps, state_revision, session FROM tool_cache WHERE key=?",
             (key,)).fetchone()
         if not row:
             return None
-        payload, expires, deps, rev = row
+        payload, expires, deps, rev, session = row
+        if session is not None and session != state.session:
+            return None
         if expires < time.time():
             self.db.execute("DELETE FROM tool_cache WHERE key=?", (key,))
             self.db.commit()
@@ -344,21 +436,27 @@ class MemoryStore:
                 return None
         return json.loads(payload)
 
+    @_synchronized
     def cache_set(self, key: str, tool: str, payload: dict, deps: list[str],
                   state: CaseState, ttl: int = 3600) -> None:
         if not self.use_cache:
             return
         self.db.execute(
-            "INSERT OR REPLACE INTO tool_cache VALUES (?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO tool_cache"
+            "(key,tool,payload,deps,state_revision,expires,created,session) "
+            "VALUES (?,?,?,?,?,?,?,?)",
             (key, tool, json.dumps(payload, ensure_ascii=False), json.dumps(deps),
-             state.revision, time.time() + ttl, time.time()))
+             state.revision, time.time() + ttl, time.time(), state.session))
         self.db.commit()
 
+    @_synchronized
     def invalidate(self, changed_keys: list[str], state: CaseState) -> int:
-        """Delete cache rows that depend on any changed fact key."""
+        """Delete *this session's* cache rows that depend on a changed fact."""
         if not changed_keys:
             return 0
-        rows = self.db.execute("SELECT key, deps FROM tool_cache").fetchall()
+        rows = self.db.execute(
+            "SELECT key, deps FROM tool_cache WHERE session=? OR session IS NULL",
+            (state.session,)).fetchall()
         removed = 0
         for key, deps in rows:
             if set(json.loads(deps or "[]")) & set(changed_keys):
@@ -367,9 +465,11 @@ class MemoryStore:
         self.db.commit()
         return removed
 
+    @_synchronized
     def cache_stats(self) -> dict:
         row = self.db.execute("SELECT COUNT(*) FROM tool_cache").fetchone()
         return {"entries": row[0] if row else 0}
 
+    @_synchronized
     def close(self) -> None:
         self.db.close()

@@ -263,7 +263,23 @@ def assess_dismissal(facts: dict, today: str | None = None,
         gaps.append("缺少解除日期，无法判断仲裁时效。")
 
     # 2) 解除性质
-    if who == "劳动者辞职":
+    forced_reason = facts.get("forced_resignation_reason")
+    forced_resignation = (who == "被迫解除" or
+                          (who == "劳动者辞职"
+                           and forced_reason not in (None, "", "不适用", "不清楚")))
+    if forced_resignation:
+        findings.append(Finding(
+            id="F_NATURE", issue="解除性质",
+            conclusion=("劳动者以用人单位欠薪、未缴社保、未提供劳动条件等为由解除，"
+                        "属于《劳动合同法》第38条被迫解除，可主张经济补偿（N）。"
+                        if forced_reason not in (None, "", "不适用", "不清楚") else
+                        "当事人主张被迫解除；需核实是否存在第38条法定事由及送达留痕。"),
+            reasoning="第38条被迫解除与主动辞职的法律后果不同：前者可依第46条主张经济补偿。",
+            cites=["labor_contract@2008-01-01:第38条", "labor_contract@2008-01-01:第46条"],
+            depends=["who_initiated", "forced_resignation_reason"], risk="中",
+        ))
+        confidence = "需进一步核查"
+    elif who == "劳动者辞职":
         findings.append(Finding(
             id="F_NATURE", issue="解除性质",
             conclusion="劳动者主动辞职，原则上不产生经济补偿；但若属于用人单位违法在先、劳动者依第38条被迫解除，仍可主张经济补偿。",
@@ -388,6 +404,8 @@ def assess_dismissal(facts: dict, today: str | None = None,
         pay_type, extra_notice = "2N", False
     elif reason == "严重违纪":
         pay_type, extra_notice = "0", False
+    elif forced_resignation:
+        pay_type, extra_notice = "N", False
     elif who == "劳动者辞职":
         pay_type, extra_notice = "0", False
     else:
@@ -1035,7 +1053,8 @@ def assess_annual_leave(facts: dict, today: str | None = None,
     years = facts.get("cumulative_work_years")
     entitled = None
     if isinstance(years, (int, float)):
-        entitled = 5 if years < 10 else (10 if years < 20 else 15)
+        # 职工带薪年休假条例第2条：连续工作满1年以上才享受年休假。
+        entitled = 0 if years < 1 else (5 if years < 10 else (10 if years < 20 else 15))
     taken = facts.get("annual_leave_taken")
     wage = facts.get("monthly_wage")
     calc = None

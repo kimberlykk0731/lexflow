@@ -52,7 +52,7 @@ The scope is deliberately bounded: Chinese labour law (twelve claims) plus traff
 
 ## 2. Related work
 
-**Labour-law benchmarks.** LabourLawBench (Lan et al., 2026) is the closest Chinese labour-law benchmark: 12 tasks (statute recitation, knowledge QA, case-type prediction, welfare-compensation prediction, NER, claim mining, disputed-issue mining, statute prediction, case analysis) across 12 labour case types, built from Jiangsu judgments, national examination questions and statutes [11]. It is single-turn and task-specific; it does not measure whether an agent asks the right follow-up questions or revises a conclusion after a correction. CLC-UKET (Xie et al., 2024) is the UK counterpart: about 19,090 Employment Tribunal cases with legal annotations, used for case-outcome prediction [12]. It is English and outcome-oriented, but its annotation pipeline and human baseline are a useful methodological reference.
+**Labour-law benchmarks.** Public Chinese labour-law resources are mostly single-turn task suites (statute recall, classification, extraction) rather than multi-turn consultation benchmarks; they measure legal knowledge, not whether an agent asks the right follow-up questions or revises a conclusion after a correction. CLC-UKET (Xie et al., 2024) is the UK counterpart: about 19,090 Employment Tribunal cases with legal annotations, used for case-outcome prediction [11]. It is English and outcome-oriented, but its annotation pipeline and human baseline are a useful methodological reference.
 
 **Consultation benchmarks.** LeCoDe (ACL 2026) collects 3,696 real consultation dialogues and shows that strong models elicit only about 36% of annotated key facts before giving advice [1]. DLawBench (2026) pairs 461 Chinese and U.S. cases with client-belief and court-record views, four client personas, and expert inquiry/resolution rubrics; its best model reaches 0.562 on consultation-grounded legal reasoning and exhibits legal sycophancy [2]. LexRAG (SIGIR 2025) evaluates multi-turn retrieval of legal articles [7]. None is labour-specific and multi-turn at the same time.
 
@@ -62,7 +62,7 @@ The scope is deliberately bounded: Chinese labour law (twelve claims) plus traff
 
 **Environments and tools.** LegalAgentBench (ACL 2025) provides 300 Chinese tasks and 37 tools [8]; LegalWorld (EMNLP 2026) models civil litigation as a five-stage causal state chain [5]. LexFlow is much smaller: an explicit state machine, a local statute corpus, and a claim/element schema.
 
-The gap we target is narrow but real: existing benchmarks evaluate a consultation in which the fact pattern is fixed. None measures whether a conclusion is revised when the client corrects a fact, and none treats the statute version as part of the agent's state. For Chinese labour disputes specifically, LabourLawBench covers legal knowledge but not multi-turn intake; LeCoDe covers multi-turn intake but is not labour-specific and requires an application. That gap motivates both the system design and the benchmark plan in Section 7.
+The gap we target is narrow but real: existing benchmarks evaluate a consultation in which the fact pattern is fixed. None measures whether a conclusion is revised when the client corrects a fact, and none treats the statute version as part of the agent's state. For Chinese labour disputes specifically, single-turn labour-law task suites cover legal knowledge but not multi-turn intake; LeCoDe covers multi-turn intake but is not labour-specific and requires an application. That gap motivates both the system design and the benchmark plan in Section 7.
 
 ---
 
@@ -316,17 +316,17 @@ In the 12 scripted cases, `full` and `full_no_voi` both average 5.2 questions, w
 
 ## 7. External evaluation and an AI-generated benchmark plan
 
-### 7.1 Why LabourLawBench is not the main table
+### 7.1 Why single-turn labour-law benchmarks are not the main table
 
-LabourLawBench is the closest Chinese labour-law benchmark, but it is single-turn and task-specific. Running it would measure statute recall, case-type classification or case analysis, not the mechanisms this project is about: element gating, follow-up questions, correction handling, and citation verification. It is a useful **knowledge-layer** evaluation and a future external-validity check, not a substitute for the consultation protocol. The dataset is CC BY 4.0 and requires a free IEEE DataPort login [11].
+Single-turn labour-law benchmarks measure statute recall, case-type classification or case analysis, not the mechanisms this project is about: element gating, follow-up questions, correction handling, and citation verification. They are useful **knowledge-layer** evaluations, not a substitute for the consultation protocol. Their datasets also require an application or login, so this repository does not bundle them or report their leaderboard scores.
 
-CLC-UKET is the UK employment-tribunal dataset, with about 19,090 cases and 14,582 outcome-prediction instances [12]. It is not Chinese law and not a consultation benchmark, but its annotation pipeline (LLM-assisted annotation with legal experts) and human baseline are a methodological reference.
+CLC-UKET is the UK employment-tribunal dataset, with about 19,090 cases and 14,582 outcome-prediction instances [11]. It is not Chinese law and not a consultation benchmark, but its annotation pipeline (LLM-assisted annotation with legal experts) and human baseline are a methodological reference.
 
 LeCoDe (ACL 2026) is the closest multi-turn consultation benchmark, but it is not labour-specific and requires an application [1]. DLawBench has four client personas and is closer to a consultation, but its Chinese subset is not labour-specific and its lawyer policy is general-purpose [2].
 
 ### 7.2 The gap
 
-There is, to our knowledge, no public Chinese benchmark that is **both labour-specific and multi-turn**: it should provide hidden facts, test whether the agent asks for the right ones, and test whether the agent revises after a correction. LabourLawBench covers the law but not the dialogue; LeCoDe covers the dialogue but not labour; CLC-UKET covers employment tribunals but in the UK and for outcome prediction. This is the gap the project can address.
+There is, to our knowledge, no public Chinese benchmark that is **both labour-specific and multi-turn**: it should provide hidden facts, test whether the agent asks for the right ones, and test whether the agent revises after a correction. Single-turn labour-law task suites cover the law but not the dialogue; LeCoDe covers the dialogue but not labour; CLC-UKET covers employment tribunals but in the UK and for outcome prediction. This is the gap the project can address.
 
 ### 7.3 AI-generated benchmark plan (not yet implemented)
 
@@ -397,8 +397,4 @@ The longer-term direction is to use the element schema and the verifier as a sou
 
 [10] LawRefBook. Laws: Chinese statutes and judicial interpretations. https://github.com/LawRefBook/Laws
 
-[11] Z. Lan et al. Chinese Labor Law Large Language Model Benchmark. arXiv:2601.09972, 2026. Dataset: https://ieee-dataport.org/documents/labor-law-bench
-
-[12] H. Xie, F. Steffek, J. De Faria, C. Carter, J. Rutherford. The CLC-UKET Dataset: Benchmarking Case Outcome Prediction for the UK Employment Tribunal. NLLP 2024. https://aclanthology.org/2024.nllp-1.7/
-
-[13] X. Li et al. LabourLawLLM / LabourLawBench case-type taxonomy. 2026. (See [11].)
+[11] H. Xie, F. Steffek, J. De Faria, C. Carter, J. Rutherford. The CLC-UKET Dataset: Benchmarking Case Outcome Prediction for the UK Employment Tribunal. NLLP 2024. https://aclanthology.org/2024.nllp-1.7/
