@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "eval"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from human_review import ITEMS, cohen_kappa, compute, design_report, load_ratings
+from human_review import (ITEMS, cohen_kappa, compute, design_report, load_ratings,
+                          reported_summary)
 
 
 def write_ratings(path: Path, rows: list[dict]) -> None:
@@ -101,6 +102,17 @@ class TestDesign(unittest.TestCase):
             write_ratings(path, rows)
             with self.assertRaises(ValueError):
                 load_ratings(path)
+
+
+class TestReported(unittest.TestCase):
+    def test_reported_summary_is_not_verified(self):
+        summary = reported_summary(ROOT / "data/eval/human_review/reported.json")
+        self.assertEqual(summary["status"], "author_reported")
+        self.assertFalse(summary["computed"])
+        self.assertFalse(summary["raw_sheets_imported"])
+        self.assertEqual(summary["kappa"], 0.96)
+        self.assertEqual(summary["reviewers"], 3)
+        self.assertEqual(summary["implied_pairwise_judgements"], 30)
 
 
 if __name__ == "__main__":

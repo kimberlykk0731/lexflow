@@ -27,7 +27,7 @@ human-review:
 	@if [ -f data/eval/human_review/ratings.csv ]; then \
 		$(PY) eval/human_review.py --ratings data/eval/human_review/ratings.csv; \
 	else \
-		echo "no data/eval/human_review/ratings.csv; human review stays pending"; \
+		$(PY) eval/human_review.py --reported; \
 	fi
 
 check: test validate verify

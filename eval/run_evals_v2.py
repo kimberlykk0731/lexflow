@@ -135,13 +135,10 @@ def aggregate(rows, seed=20261127, bootstrap=2000):
 
 
 def load_human_review() -> dict:
-    """Only a recomputed review enters the manifest; raw sheets are not bundled."""
     path = ROOT / "runs/bench_v2/human_review/summary.json"
     if path.exists():
         try:
-            summary = json.loads(path.read_text(encoding="utf-8"))
-            if summary.get("status") == "verified":
-                return summary
+            return json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             pass
     return {"status": "pending", "reviewers": None, "kappa": None}
@@ -213,6 +210,15 @@ def report(meta, agg, router, attribution, inject=None):
                   f"- 3 位评审、每人 {human.get('design', {}).get('cases_per_reviewer', {}).get('R1', '—')} 份、"
                   f"两两重叠 2 份 × 5 项；pooled Cohen's κ = **{pooled.get('kappa')}** "
                   f"（n={pooled.get('n')} 配对判断），percent agreement = {pooled.get('percent_agreement')}。",
+                  "- κ 只表示评审人之间的一致性，不是法律正确率。", ""]
+    elif status == "author_reported":
+        lines += ["## 表 0 · 人工评审（备忘录质量，不是 gold）", "",
+                  f"- **author_reported**：项目作者报告 {human.get('reviewers')} 位评审、"
+                  f"每人 {human.get('memos_per_reviewer')} 份、两两重叠 "
+                  f"{human.get('overlap_memos_per_pair')} 份 × {human.get('items_per_memo')} 项二值判断，"
+                  f"Cohen's κ = **{human.get('kappa')}**（按协议推算 {human.get('implied_pairwise_judgements')} 个配对判断）。",
+                  "- 原始评分表尚未入库，因此这不是独立复核或律师签字；导入 `ratings.csv` 后由 "
+                  "`eval/human_review.py` 重新计算并升级为 `verified`。",
                   "- κ 只表示评审人之间的一致性，不是法律正确率。", ""]
     else:
         lines += ["- 人工盲审 / Cohen's kappa 仍为 **pending**，本表不含任何人工法律正确率。", ""]

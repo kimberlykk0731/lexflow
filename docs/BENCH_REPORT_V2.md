@@ -148,18 +148,20 @@ gate/verify/repair/VOI/LLM 的效应能分开报告。
 
 - 协商解除 proposer（L3）：需要新增 schema 字段，记为 known limitation。
 - hard memo gate：现在只“标记缺陷”，不阻断备忘录。
-- 人工盲审 / 律师签字 / Cohen's kappa：`human_review` 保持 `pending`。
+- 人工盲审：作者报告 3 位评审 × 每人 10 份、两两重叠 2 份，Cohen's κ = 0.96；
+  原始评分表不在仓库，状态为 `author_reported`，不声称独立复核或律师签字。
 - 外部 benchmark 正式跑分、真实当事人对话、新法律领域、模型训练、新 UI。
 - API vs mock 归因：无 key 时标 `TBD`，不编造模型收益。
 
 
 ### 人工评审与外部评测口径（2026-12 补充）
 
-- **人工盲审协议**：协议固定为 3 位评审 × 每人 10 份备忘录，两两重叠 2 份，每份 5 个
+- **人工盲审（作者报告）**：3 位评审 × 每人 10 份备忘录，两两重叠 2 份，每份 5 个
   二值维度（结论可追溯 / 事实与假设分离 / 缺口诚实 / 时效与版本 / 可读性），
-  即 3 对 × 2 份 × 5 项 = 30 个配对判断。协议、模板与计算见
-  `data/eval/human_review/` 与 `eval/human_review.py`；原始评分表不在仓库，
-  `human_review.status = pending`，主报告不引用 κ 数字。
+  即 3 对 × 2 份 × 5 项 = 30 个配对判断；作者报告 Cohen's **κ = 0.96**。
+  原始评分表不在仓库（不是项目主体，不上传），因此状态是 `author_reported`，
+  不是独立复核或律师签字；协议、模板与计算见 `data/eval/human_review/` 与
+  `eval/human_review.py`。
 - **外部评测**：`external/dlawbench/` 与 `runs/external/` 是既有的 DLawBench adapted run
   （30 个中文案例 × 3 策略 = 90 sessions）。它是通用中文法律咨询，30 例中只有 2 例劳动争议；
   full 的 Elicitation = 0.462、Resolution = 0.538，**不是 90%+，也不是官方 leaderboard**。

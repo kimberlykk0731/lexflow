@@ -1,0 +1,24 @@
+{
+  "status": "author_reported",
+  "reported_by": "project author",
+  "reported_at": "2026-12-06",
+  "reviewers": 3,
+  "memos_per_reviewer": 10,
+  "overlap_memos_per_pair": 2,
+  "items_per_memo": 5,
+  "item_type": "binary (0/1)",
+  "items": [
+    "traceable_conclusion",
+    "facts_vs_assumptions",
+    "gap_honesty",
+    "version_and_limitation",
+    "readability"
+  ],
+  "kappa": 0.96,
+  "kappa_type": "author-reported Cohen's kappa",
+  "implied_pairwise_judgements": 30,
+  "basis": "3 reviewer pairs x 2 overlap memos x 5 binary items = 30 paired judgements",
+  "blinded": true,
+  "raw_sheets_imported": false,
+  "note": "设计、评分协议与 kappa 由项目作者报告；仓库内尚无三份已填写的原始评分表。导入 ratings.csv 后，eval/human_review.py 会重新计算并覆盖为 verified；在此之前不要写成'独立复核'或'律师签字'。"
+}

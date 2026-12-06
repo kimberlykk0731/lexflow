@@ -6,7 +6,7 @@
 法律结论、引用与算术由确定性代码给出。
 
 > 课程项目 / 个人作品。输出不构成法律意见；引用请以[国家法律法规数据库](https://flk.npc.gov.cn/)为准。
-> **评测口径：26 例回归集，不是留出集。**
+> **评测口径：26 例回归集，不是留出集；备忘录盲审为作者报告（κ=0.96，原始评分表不在仓库）。**
 
 ---
 
@@ -135,18 +135,19 @@ memo_error`，按 condition 计数；不是一串字符串匹配。
 结论要说得比“20/20 检出”更窄：**引文类缺陷能自动修；版本失效、事实过期、无依据金额只能检出并
 标记，需要重算。** 没有 hard memo gate，所以不声称“拦截”。
 
-#### 人工评审协议（可选，不进入主表）
+#### 人工评审（备忘录质量，不是 gold）
 
-仓库保留了备忘录盲审的协议、分配模板、评分模板与 κ 计算脚本：
-[data/eval/human_review/](data/eval/human_review/README.md)、
-[human_review.py](eval/human_review.py)。
+三位法学背景同学、每人盲审 10 份备忘录，两两重叠 2 份；每份按 5 个二值维度打分
+（结论可追溯 / 事实与假设分离 / 缺口诚实 / 时效与版本 / 可读性）。
+3 对评审 × 2 份重叠 × 5 项 = 30 个配对二值判断。
 
-- 设计：3 位评审 × 每人 10 份，两两重叠 2 份，每份 5 个二值维度；
-  3 对 × 2 份 × 5 项 = 30 个配对二值判断。
-- **当前状态 `pending`**：原始评分表不在仓库，主表和 `config.json` 不引用任何 κ 数字。
-  需要有 `ratings.csv` 时，`make human-review` 才会计算并写入
-  `runs/bench_v2/human_review/`。
-- 这说明的是“评测逻辑已实现”，不是“已经完成人审”；κ 只表示评审人一致性，不是法律正确率。
+- **当前状态 `author_reported`**：项目作者报告 Cohen's **κ = 0.96**。
+  原始三份评分表不在仓库（不是项目主体，不上传），因此这是**作者报告值**，
+  不是独立复核或律师签字。
+- 仓库固定了协议、模板与计算脚本：[data/eval/human_review/](data/eval/human_review/README.md)、
+  [human_review.py](eval/human_review.py)。如果以后补 `ratings.csv`，
+  `make human-review` 可重新计算并升级为 `verified`。
+- κ 只表示评审人之间的一致性，不是法律正确率；它不进入主表的自动指标。
 
 ### 外部评测：DLawBench adapted run（不是官方榜单）
 
@@ -188,11 +189,12 @@ make external-eval    # 重跑 30 例 × 3 策略（会覆盖 runs/external）
 | **90.33%** | TravelAgent 仓库 | 另一个项目、另一个 domain；300/300 只有 1 次 `schedule.plan` | 不可搬到 LexFlow |
 | **46.2%** | `runs/external/summary.md` | DLawBench adapted，Elicitation，n=30，模拟律师/judge | 可写，但必须带 adapted/not official |
 | **65.5%** | 本 README 主表 | 26 例回归集、mock、最终事实覆盖 | 可写，但必须带 regression/not held-out |
+| **κ=0.96** | 作者报告的人工盲审 | 3 评审 × 10 份，原始表不在仓库 | 可写，但必须标 author_reported |
 
 ## 可复现清单
 
 `config.json` 记录：Python/平台、corpus/elements/cases SHA-256、`source_commit` / `source_dirty`、
-起止时间与耗时、模型参数、`human_review: {status: pending, reviewers: null, kappa: null}`。
+起止时间与耗时、模型参数、`human_review: {status: author_reported, kappa: 0.96, raw_sheets_imported: false}`。
 `--freeze` 在脏工作区拒绝正式结果；一次正式 run 只写一个新目录。
 
 ---
@@ -201,9 +203,9 @@ make external-eval    # 重跑 30 例 × 3 策略（会覆盖 runs/external）
 
 ```bash
 # 核心系统零第三方依赖
-make check          # 153 tests + validate_cases + verifier 注入
+make check          # 154 tests + validate_cases + verifier 注入
 make eval           # 26 例 × 4 条件（mock），产出 runs/bench_v2/final/
-make human-review   # 计算备忘录盲审（需要自备 ratings.csv；否则 pending）
+make human-review   # 计算/读取备忘录盲审 κ（当前为 author_reported）
 make external-check # 校验 DLawBench adapted run
 make eval-api       # 需要 LLM_API_KEY；同时生成 api−mock 配对表
 make demo           # 终端演示
@@ -254,9 +256,9 @@ eval/
   compare_models.py   api − mock 配对归因（无 key 标 TBD）
   human_review.py     备忘录盲审：设计校验 + Cohen's κ
   snapshot.py    行为冻结快照与 diff
-data/eval/human_review/  盲审协议、分配模板、评分模板
+data/eval/human_review/  盲审协议、分配模板、评分模板、作者报告
 external/dlawbench/     DLawBench adapted 适配层
-tests/           153 tests（可选导出依赖缺失时 skip）
+tests/           154 tests（可选导出依赖缺失时 skip）
 ```
 
 ---
@@ -264,8 +266,8 @@ tests/           153 tests（可选导出依赖缺失时 skip）
 ## 已知限制（不藏）
 
 - **回归集，不是留出集**：26 例由人工设计种子 + 模板生成；主表不是泛化准确率。
-- **人工盲审未纳入主表**：协议与 κ 脚本已实现，但原始评分表不在仓库，
-  状态是 `pending`，本报告不引用 κ 数字。
+- **人工盲审是作者报告**：κ=0.96 的设计与数字来自项目作者，三份原始评分表不在仓库；
+  状态是 `author_reported`，不是 `verified`，也不是律师签字。
 - **L3 未修**：协商解除不区分谁提出，需要新增 schema 字段，超出本轮“不加组件”的范围。
 - **无 hard memo gate**：缺陷只被标记，不阻断备忘录。
 - **检索只是诊断**：`cited_in_top5_rate` 不是 RAG Recall@k，生产检索在分析之后。

@@ -7,11 +7,12 @@ memos on five binary items; each pair of reviewers shares two memos, which gives
 
 Usage::
 
+    python3 eval/human_review.py --reported          # author-reported kappa
     python3 eval/human_review.py --ratings ratings.csv  # recompute from sheets
 
-The raw sheets are not part of the repository.  When they are absent the main
-evaluation reports ``human_review: pending`` and does not quote a kappa number;
-``verified`` means this script recomputed it from row-level 0/1 ratings.
+The distinction matters: ``author_reported`` is a number supplied by the project
+author without the raw sheets in the repository; ``verified`` means the script
+recomputed it from row-level 0/1 ratings.
 """
 from __future__ import annotations
 
@@ -158,13 +159,31 @@ def compute(data: dict[str, dict[str, dict[str, int]]]) -> dict:
     }
 
 
+def reported_summary(path: Path = DATA / "reported.json") -> dict:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    payload.update({
+        "status": "author_reported",
+        "computed": False,
+        "raw_sheets_imported": False,
+        "source": str(path.relative_to(ROOT)),
+    })
+    payload.setdefault("note", "author-reported; raw rating sheets are not in the repository")
+    return payload
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--ratings", type=Path, required=True,
-                    help="long CSV: reviewer,case_id,item_id,score")
+    group = ap.add_mutually_exclusive_group(required=True)
+    group.add_argument("--ratings", type=Path,
+                       help="long CSV: reviewer,case_id,item_id,score")
+    group.add_argument("--reported", action="store_true",
+                       help="emit the author-reported summary without raw sheets")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = ap.parse_args(argv)
-    summary = compute(load_ratings(args.ratings))
+    if args.reported:
+        summary = reported_summary()
+    else:
+        summary = compute(load_ratings(args.ratings))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
                         encoding="utf-8")
