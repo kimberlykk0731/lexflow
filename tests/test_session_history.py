@@ -69,6 +69,14 @@ class TestSessionHistory(unittest.TestCase):
             self.assertIsNone(store.last_result("missing"))
             self.assertFalse(store.session_exists("missing"))
 
+    def test_result_history_is_newest_first_and_bounded(self):
+        with closing(MemoryStore()) as store:
+            for turn in range(1, 4):
+                store.log_trace("s", turn, {"turn": turn, "revision": turn})
+            self.assertEqual([r["turn"] for r in store.result_history("s")], [3, 2, 1])
+            self.assertEqual([r["turn"] for r in store.result_history("s", 2)], [3, 2])
+            self.assertEqual(store.result_history("missing"), [])
+
     def test_recent_context_is_bounded_but_full_history_is_preserved(self):
         with closing(MemoryStore()) as store:
             for turn in range(20):

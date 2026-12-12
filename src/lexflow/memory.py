@@ -333,6 +333,14 @@ class MemoryStore:
         return json.loads(row[0]) if row else None
 
     @_synchronized
+    def result_history(self, session: str, limit: int = 8) -> list[dict]:
+        """Stored turn payloads, newest first, for before/after comparison."""
+        rows = self.db.execute(
+            "SELECT payload FROM traces WHERE session=? ORDER BY rowid DESC LIMIT ?",
+            (session, max(1, int(limit)))).fetchall()
+        return [json.loads(row[0]) for row in rows]
+
+    @_synchronized
     def next_turn(self, session: str) -> int:
         row = self.db.execute("SELECT MAX(turn) FROM turns WHERE session=?",
                               (session,)).fetchone()

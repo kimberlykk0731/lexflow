@@ -30,6 +30,7 @@ from lexflow.documents import (render_arbitration_application, render_demand_let
 from lexflow.elements import ElementSchema  # noqa: E402
 from lexflow.guides import (arbitration_checklist,  # noqa: E402
                             compare_arbitration_litigation, worker_rights_map)
+from lexflow.impact import change_impact  # noqa: E402
 from lexflow.llm import build_llm  # noqa: E402
 from lexflow.memory import MemoryStore  # noqa: E402
 from lexflow.path import render_path_markdown  # noqa: E402
@@ -218,6 +219,46 @@ def retry_request() -> None:
         return
     agent.composer._cache.clear()
     submit(**request)
+
+
+def render_change_impact(last, schema: ElementSchema) -> None:
+    """Show what the most recent fact correction changed in the conclusion."""
+    store = st.session_state.agent.store
+    results = [r for r in store.result_history(st.session_state.session, 8)
+               if r.get("analysis")]
+    # Only when the latest stored analysis is the one currently on screen.
+    if len(results) < 2 or results[0].get("turn") != getattr(last, "turn", None):
+        return
+    impact = change_impact(results[1], results[0])
+    if not impact:
+        return
+    st.markdown(bilingual("#### 最近一次更正的影响",
+                          "#### Impact of the latest correction"))
+    items: list[tuple[str, str, str | None]] = []
+    if (impact["previous_amount"] is not None and impact["amount"] is not None
+            and impact["amount"] != impact["previous_amount"]):
+        delta = impact["amount"] - impact["previous_amount"]
+        items.append((bilingual("赔偿/补偿估算", "Estimated compensation"),
+                      f"{impact['amount']:,.0f} 元", f"{delta:+,.0f} 元"))
+    if (impact["previous_rate"] is not None and impact["rate"] is not None
+            and impact["rate"] != impact["previous_rate"]):
+        delta = (impact["rate"] - impact["previous_rate"]) * 100
+        items.append((bilingual("关键要件覆盖率", "Key fact coverage"),
+                      f"{impact['rate']:.0%}", f"{delta:+.0f} pp"))
+    items.append((bilingual("事实版本", "Fact revision"), f"v{impact['revision']}",
+                  f"+{impact['revision'] - impact['previous_revision']}"))
+    for column, (label, value, delta) in zip(st.columns(len(items)), items):
+        column.metric(label, value, delta=delta)
+    labels = []
+    for key in impact["changed"]:
+        field = schema.field_any(key)
+        labels.append(field.label if field else key)
+    if labels:
+        st.caption(bilingual("已按更正后的事实重算：", "Recalculated after correcting: ")
+                   + "、".join(dict.fromkeys(labels)))
+    else:
+        st.caption(bilingual("事实已更新，结论按新版本重算。",
+                             "Facts changed; the conclusion was recomputed."))
 
 
 def document_editor(content: str, kind: str) -> None:
@@ -441,6 +482,7 @@ def main() -> None:
                         f"{f['key']} = {present(str(f['value']))}" for f in old))
         elif choice == "分析路径":
             if last and last.chain:
+                render_change_impact(last, schema)
                 st.markdown(present(render_path_markdown(last.chain)))
                 if last.voi:
                     st.markdown(t("#### 下一步问什么：信息价值排序"))
