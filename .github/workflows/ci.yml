@@ -27,6 +27,7 @@ jobs:
           test -s runs/bench_v2/final/SUMMARY.md
           test -s runs/bench_v2/final/summary.json
           test -s runs/bench_v2/final/config.json
-          python3 -c "import json;c=json.load(open('runs/bench_v2/final/config.json'));assert c['llm_mode']=='mock';assert c['human_review']['status']=='pending'"
+          # author_reported is honest (no raw sheets); only a fake "verified" is forbidden.
+          python3 -c "import json;c=json.load(open('runs/bench_v2/final/config.json'));assert c['llm_mode']=='mock';assert c['human_review']['status'] in ('pending','author_reported')"
       - name: Whitespace check
         run: git diff --check

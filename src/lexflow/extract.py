@@ -181,8 +181,10 @@ def find_money(text: str) -> float | None:
         if m.group(3):
             value += float(m.group(3)) * (1000 if m.group(2).lower() in ("万", "w") else 100)
         return value
-    # bare number: require a money cue and reject years
-    m = re.search(r"(\d{2,7})(?!\s*年)", text)
+    # bare number: require a money cue and reject years.
+    # Without the digit boundaries the engine backtracks inside "2021年" and
+    # reads the salary in "2021年入职，月薪15000" as 202.
+    m = re.search(r"(?<![\d.])(\d{2,7})(?![\d.]|\s*(?:年|月|日|号))", text)
     if m and re.search(r"工资|月薪|薪水|收入|元|块|赔", text):
         return float(m.group(1))
     return None
@@ -490,7 +492,11 @@ class Extractor:
 
         # ---- overtime --------------------------------------------------
         if available("overtime_exists") and re.search(r"加班|996|大小周|单休", text):
-            put("overtime_exists", "没有" if re.search(r"不加班|没有加班|从不加班", text) else "有")
+            if re.search(r"不加班|没有加班|从不加班|不(让|给|准|允许).{0,4}加班(?!费)|"
+                         r"没(让|给).{0,4}加班(?!费)", text):
+                put("overtime_exists", "没有")
+            else:
+                put("overtime_exists", "有")
         if available("work_schedule"):
             if "综合工时" in text or "综合计算工时" in text:
                 put("work_schedule", "综合计算工时")
@@ -506,7 +512,8 @@ class Extractor:
                 if m:
                     put(key, float(m.group(1)))
         if available("overtime_paid"):
-            if re.search(r"没(有)?(发|给|支付).{0,4}加班费|没有加班费", text):
+            if re.search(r"没(有)?(发|给|支付).{0,4}加班费|不(给|发|支付).{0,4}加班费|"
+                         r"未(发|给|支付).{0,4}加班费|没有加班费", text):
                 put("overtime_paid", "没有支付")
             elif re.search(r"发了?加班费|给了?加班费", text):
                 put("overtime_paid", "支付了")
@@ -534,7 +541,11 @@ class Extractor:
                 if n:
                     put("no_contract_months", float(n))
         if available("probation"):
-            put("probation", "有试用期" if "试用期" in text else ("没有试用期" if re.search(r"没有试用期|无试用期", text) else None))
+            # Check the negation first: "没有试用期" also contains "试用期".
+            if re.search(r"没(有)?(约定)?试用期|无试用期|未约定试用期", text):
+                put("probation", "没有试用期")
+            elif "试用期" in text:
+                put("probation", "有试用期")
         if available("probation_length"):
             m = re.search(r"试用期[^。；]{0,8}?(" + CN_INT + r")\s*个?月", text)
             if m:
@@ -572,17 +583,19 @@ class Extractor:
             elif re.search(r"工作时间|工作场所|上班时|干活时|车间|工地", text):
                 put("injury_at_work", "工作时间和场所内")
         if available("injury_reported"):
-            if re.search(r"单位.{0,6}(申请|报)", text):
+            # Negation first: "单位没给我申请" contains the positive cue too.
+            if re.search(r"没(有)?申请|还没申请|未申请|没报|未报|"
+                         r"没(有)?(给|帮).{0,4}(申请|报)", text):
+                put("injury_reported", "还没申请")
+            elif re.search(r"单位.{0,6}(申请|报)", text):
                 put("injury_reported", "单位30日内申请")
             elif re.search(r"自己.{0,6}申请|我.{0,4}申请", text):
                 put("injury_reported", "自己1年内申请")
-            elif re.search(r"没申请|还没申请|没有申请", text):
-                put("injury_reported", "还没申请")
         if available("injury_recognized"):
-            if re.search(r"认定.{0,4}工伤|工伤认定.{0,4}(下来|通过)", text):
-                put("injury_recognized", "已认定工伤")
-            elif re.search(r"没认定|未认定|不认定", text):
+            if re.search(r"没(有)?认定|未认定|不认定", text):
                 put("injury_recognized", "认定被驳回")
+            elif re.search(r"认定.{0,4}工伤|工伤认定.{0,4}(下来|通过)", text):
+                put("injury_recognized", "已认定工伤")
         if available("disability_level"):
             m = re.search(r"([一二三四五六七八九十])\s*级", text)
             if m:
@@ -612,7 +625,10 @@ class Extractor:
             elif re.search(r"正常缴|交了社保|有社保", text):
                 put("social_insurance", "正常缴纳")
         if available("housing_fund") and "公积金" in text:
-            put("housing_fund", "未缴纳" if re.search(r"没(有)?(交|缴)|未缴", text) else "正常缴纳")
+            if re.search(r"没(有)?(交|缴)|未缴|不交|不缴", text):
+                put("housing_fund", "未缴纳")
+            else:
+                put("housing_fund", "正常缴纳")
         if available("social_insurance_claim"):
             if re.search(r"补缴", text):
                 put("social_insurance_claim", "要求补缴")
@@ -621,7 +637,8 @@ class Extractor:
             elif re.search(r"被迫解除|经济补偿", text):
                 put("social_insurance_claim", "要求被迫解除经济补偿")
         if available("annual_leave_taken"):
-            if re.search(r"(?:一天|1天|一天也)?(?:没|未)休|没有休(?:过)?年假|年假.{0,6}(?:没|未)休", text):
+            if re.search(r"(?:一天|1天|一天也)?(?:没|未)休|没有休(?:过)?年假|"
+                         r"年假.{0,6}(?:没|未)休|没(有)?(让|给|安排)我?.{0,4}休.{0,4}年假", text):
                 put("annual_leave_taken", 0.0)
             else:
                 m = re.search(r"(?:年假|年休假)[^。；]{0,8}?(" + CN_INT + r")\s*天|"
@@ -644,7 +661,12 @@ class Extractor:
 
         # ---- noncompete ------------------------------------------------
         if available("noncompete_signed") and re.search(r"竞业", text):
-            put("noncompete_signed", "没有签" if re.search(r"没签|未签", text) else "签了竞业限制协议")
+            # "没有签/没跟我签/未签" must not fall through to the positive default.
+            if re.search(r"没(有)?.{0,4}签|未.{0,4}签|不签|"
+                         r"没(有)?.{0,4}(竞业限制)?协议", text):
+                put("noncompete_signed", "没有签")
+            else:
+                put("noncompete_signed", "签了竞业限制协议")
         if available("noncompete_months"):
             m = re.search(r"竞业[^。；]{0,10}?(" + CN_INT + r")\s*个?月|"
                           r"竞业[^。；]{0,10}?(" + CN_INT + r")\s*年|"
@@ -666,8 +688,10 @@ class Extractor:
                 put("noncompete_claim", "要求解除竞业限制")
             elif re.search(r"竞业补偿|要补偿", text):
                 put("noncompete_claim", "要求支付补偿")
-        if available("new_employer_competitor") and re.search(r"去了?(竞争|同行|对手)", text):
-            put("new_employer_competitor", "去了竞争单位")
+        if available("new_employer_competitor"):
+            if re.search(r"去了?(竞争|同行|对手)", text) and not re.search(
+                    r"没(有)?(去|跳|入职)|不去|没跳|没换", text):
+                put("new_employer_competitor", "去了竞争单位")
 
         # ---- maternity / dispatch -------------------------------------
         if available("maternity_allowance"):
@@ -706,15 +730,20 @@ class Extractor:
 
         # ---- procedure -------------------------------------------------
         if available("arbitration_filed") and re.search(r"仲裁", text):
-            put("arbitration_filed", "已申请" if re.search(r"申请了|已申请|已经仲裁|提交了", text) else "没有申请")
+            if re.search(r"没(有)?申请|未申请|还没申请|没有仲裁|没仲裁|没去仲裁", text):
+                put("arbitration_filed", "没有申请")
+            elif re.search(r"申请了|已申请|已经仲裁|提交了|申请仲裁了|已仲裁", text):
+                put("arbitration_filed", "已申请")
         if available("court_filed") and re.search(r"起诉|法院", text):
             put("court_filed", "已起诉" if re.search(r"起诉了|已起诉|立案", text) else "没有起诉")
         if available("arbitration_result"):
-            for keys, value in [(["已受理", "受理了"], "已受理"), (["裁决", "裁了"], "已裁决"),
-                                (["调解"], "调解结案")]:
-                if any(k in text for k in keys):
-                    put("arbitration_result", value)
-                    break
+            if re.search(r"已受理|受理了", text):
+                put("arbitration_result", "已受理")
+            elif re.search(r"裁决|(?<!仲)裁了", text):
+                # "仲裁了" is a filing statement, not a ruling.
+                put("arbitration_result", "已裁决")
+            elif "调解" in text:
+                put("arbitration_result", "调解结案")
         if available("deadline_aware"):
             if re.search(r"过了一年|超过一年|一年多了|时效.*过", text):
                 put("deadline_aware", "知道，可能已经过了")
