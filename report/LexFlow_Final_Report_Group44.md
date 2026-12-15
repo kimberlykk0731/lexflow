@@ -17,7 +17,7 @@
 
 Legal consultation rarely starts with a complete case. A client says that the company fired them, but omits the dismissal date, whether the employee handbook was publicised, and whether the union was notified; each answer can move the conclusion between a 2N unlawful-dismissal claim, a lawful no-compensation dismissal, and a claim already barred by the one-year arbitration limitation period. LexFlow is a stateful multi-agent system for this setting. Six role-specialised agents — router, intake, gate, research, verifier, and memo — share one typed turn state and a versioned case record. A deterministic supervisor sequences them and records every stage in an auditable trace. The language model is deliberately confined to fact extraction, optional routing hints, question phrasing, and plain-language explanation; the legal structure, citations, and arithmetic remain symbolic and checkable. The gate traverses a claim → element → fact → proof tree, suppresses branches whose conditions are not met, and ranks the next one or two questions by how many distinct outcomes they can distinguish. The research agent retrieves the statute version valid on the case date, composes multiple claims, and computes compensation with executable rules. The verifier checks source existence, temporal validity, quote match, number consistency, and fact freshness, with a bounded repair loop. Facts are versioned: a correction invalidates only dependent cache entries and recomputes the conclusion instead of reusing the old one.
 
-On a 26-case labour benchmark, the model-free ablation isolates the gate — coverage 6.6% → 65.5%, formula agreement 4.4% → 71.1% on the 15 formula-computable cases (paired +0.54 [0.47, 0.60] and +0.67 [0.42, 0.89]). All 20 injected citation and fact defects are detected. An earlier model-backed run (26 cases, three expression variants, November 2026) reached 99.3% coverage but predates the current pipeline; a three-variant replication on source commit `13154cf` reaches 98.0% coverage and 97.8% formula agreement under `full` (Table 6). On an adapted DLawBench slice of 30 cases (only 2 labour cases), a nine-question checklist raises fact coverage from 0.016 to 0.687, and provenance/verification add +0.009 [0, 0.021] beyond it. Every number comes from a repository artifact or command except the author-reported κ = 0.96, whose raw sheets are not in the repository.
+On a 26-case labour benchmark, the model-free ablation isolates the gate — coverage 6.6% → 65.5%, formula agreement 4.4% → 71.1% on the 15 formula-computable cases (paired +0.54 [0.47, 0.60] and +0.67 [0.42, 0.89]). All 20 injected citation and fact defects are detected. An earlier model-backed run (26 cases, three expression variants, November 2026) reached 99.3% coverage but predates the current pipeline; a three-variant replication on source commit `13154cf` reaches 98.0% coverage and 97.8% formula agreement under `full` (Table 6). With a shared eight-question budget over the same 26 cases, LexFlow elicits 90.96% of answerable critical facts (Coverage@8) versus 78.23% for DeepSeek and 77.45% for DeepSeek with statute retrieval; disabling VOI changes coverage by 0.16 points. On an adapted DLawBench slice of 30 cases (only 2 labour cases), a nine-question checklist raises fact coverage from 0.016 to 0.687, and provenance/verification add +0.009 [0, 0.021] beyond it. Every number comes from a repository artifact or command except the author-reported κ = 0.96, whose raw sheets are not in the repository.
 
 ## 1. Users, requirements, and proposal continuity
 
@@ -37,7 +37,7 @@ The project therefore treats the consultation as a sequence of explicit decision
 
 The proposal continuity is straightforward. The first iteration established the ask-first loop with two flat schemas and one active cause of action. The second iteration generalizes it: an explicit router that can say "clarify" or "out of scope", a twelve-claim element tree with conditional branches, and a versioned case record. The scope of this report is Chinese labour law. That focus lets the project specify the legal structure, test the gate, and verify citations against a finite corpus; other domains are a schema and corpus extension rather than a redesign.
 
-**Contributions.** LexFlow makes five contributions: (1) a stateful six-agent pipeline with typed stage contracts and a shared turn state; (2) an element-gated question policy that combines a claim → element → fact → proof tree with value-of-information ranking; (3) versioned truth maintenance that recomputes a conclusion when a fact is corrected instead of reusing the old one; (4) temporal statute retrieval and a mechanical verifier with bounded repair; and (5) a reproducible benchmark plus a public-benchmark transfer study. Each contribution is implemented, testable, and visible in the demo.
+**Contributions.** LexFlow makes five contributions: (1) a stateful six-agent pipeline with typed stage contracts and a shared turn state; (2) an element-gated question policy that combines a claim → element → fact → proof tree with value-of-information ranking; (3) versioned truth maintenance that recomputes a conclusion when a fact is corrected instead of reusing the old one; (4) temporal statute retrieval and a mechanical verifier with bounded repair; and (5) a reproducible benchmark, a shared-budget question-policy study, and a public-benchmark transfer study. Each contribution is implemented, testable, and visible in the demo.
 
 ### 1.1 Relation to existing work
 
@@ -208,11 +208,39 @@ The repository ships 175 unit and integration tests. `make check` runs the test 
 
 A three-reviewer blind evaluation covers ten memos per reviewer, two overlapping memos per pair, and five binary items (traceable conclusion, facts versus assumptions, gap honesty, version and limitation, readability). The authors report Cohen's κ = 0.96 on 30 paired judgements. The raw rating sheets are not in the repository, so the value is recorded as author-reported in `data/eval/human_review/reported.json` rather than independently recomputed. The protocol, assignment template, and scoring script are included, so the evaluation can be rerun and the value replaced once the sheets are imported.
 
+### 4.7 Question selection under a shared budget
+
+**Summary.** How much does the choice of follow-up questions matter when every system can ask up to eight? Across 26 scripted labour consultations, LexFlow elicited 90.96% of answerable critical facts, compared with 78.23% for DeepSeek and 77.45% for DeepSeek with statute retrieval. LexFlow asked 7.04 questions on average, compared with 7.31 for each model baseline. Disabling value-of-information (VOI) ranking changed coverage by only 0.16 percentage points. The comparison supports the structured consultation workflow, with little evidence of an additional benefit from VOI at this budget.
+
+<p class="caption">Table 9: Question policy comparison under a shared eight-question budget (26 scripted cases, first opening variant). Coverage@k is the fraction of answerable critical fields disclosed in the opening or requested in the first k questions.</p>
+
+| Question policy | Mean questions | Coverage@4 | Coverage@8 |
+|---|---:|---:|---:|
+| Random | 7.92 | 40.39% | 72.10% |
+| Fixed checklist | 7.92 | 47.31% | 76.43% |
+| DeepSeek | 7.31 | 52.92% | 78.23% |
+| DeepSeek + BM25 | 7.31 | 52.96% | 77.45% |
+| LexFlow without VOI | 7.00 | **58.28%** | 90.80% |
+| LexFlow | 7.04 | **58.28%** | **90.96%** |
+
+<figure>
+<img src="figures/quick_baselines.png" alt="Question selection under a shared eight-question budget">
+<figcaption>Figure 2: Mean disclosure curves and case-level coverage differences for LexFlow against DeepSeek and LexFlow without VOI. Panel A shows mean disclosure from the opening through eight questions. Panel B subtracts each comparator's Coverage@8 from LexFlow's for the same case; a missing bar indicates a tie.</figcaption>
+</figure>
+
+**Protocol.** We used the first opening variant of each regression case from Section 4.1, yielding 156 sessions across six policies. Each policy could ask up to two questions per turn and eight in total. The fixed checklist followed schema priority for the claims identified from the opening. The random policy shuffled the same list using the case ID as its seed. DeepSeek selected unasked fields from that list using the dialogue history and could stop early. The retrieval variant also received the top three BM25 statute matches at each turn. Both LexFlow variants ran the consultation pipeline with the same model (`deepseek-v4.1-flash`), differing only in whether VOI was enabled; this model identifier differs from the `deepseek-flash` runs in Table 6, and Coverage@k measures disclosure before extraction.
+
+**Metric.** For each case, Coverage@k is the fraction of answerable critical fields disclosed in the opening or requested in the first *k* questions. Each field counts once. If a policy stops early, its coverage stays constant. We average these fractions equally across cases. The scripted client responds by field key, so this metric measures information elicitation before any correction. The extraction-based coverage in Table 6 additionally requires the system to record the correct value. Neither metric establishes the legal correctness of the advice.
+
+**Where the difference arose.** LexFlow exceeded DeepSeek on 16 cases, tied on nine and trailed on one. The two largest gains involved resignation (B37) and contract non-renewal (B38). DeepSeek stopped after two and four questions respectively, reaching 22.22% and 50.00% coverage. LexFlow used all eight questions in both cases and reached 100% on each. Excluding these two cases in a post hoc sensitivity check reduced the mean difference from 12.73 to 8.47 percentage points. The comparison therefore captures both question choice and the decision to stop.
+
+**VOI ablation.** At eight questions, enabling VOI increased coverage on B09 by 12.50 percentage points, reduced it on B21 by 8.34 points and left 24 cases unchanged. Both variants reached 58.28% at four questions. These descriptive results come from one run per policy on an authored regression set. They do not isolate the contributions of routing and extraction or establish generalisation to real clients.
+
 ## 5. Operating requirements and current behaviour
 
 LexFlow is a local, single-user application. The core consultation system is Python standard library only; Streamlit, `python-docx`, and `reportlab` are optional extras for the web UI and document export. State is a local SQLite file. Model access is optional: without a key the system runs in mock mode with the rule extractor and the symbolic layer; with a key it uses any OpenAI-compatible endpoint. No GPU is required, and the evaluation matrix runs offline.
 
-<p class="caption">Table 9: Per-turn budgets and the behaviour at the ceiling.</p>
+<p class="caption">Table 10: Per-turn budgets and the behaviour at the ceiling.</p>
 
 | Resource | Default | Behaviour at the ceiling |
 |---|---:|---|
@@ -236,7 +264,7 @@ The repository is self-contained. The core path has no third-party dependencies;
 
 ### 6.2 Attribution and assets
 
-<p class="caption">Table 10: Group 44 module ownership. All authors contributed to the design, the evaluation protocol, and the review of the manuscript.</p>
+<p class="caption">Table 11: Group 44 module ownership. All authors contributed to the design, the evaluation protocol, and the review of the manuscript.</p>
 
 | Member | Main contribution |
 |---|---|
@@ -260,7 +288,7 @@ The current system is a working vertical slice, and the roadmap extends it along
 
 3. **A richer legal knowledge layer.** The retrieval layer already separates statute search from practice-note search; the next extension adds a hybrid BM25 + dense retriever, a reranker, local average-wage statistics for the three-times cap, and a case-law layer behind the same tool contract, without changing the agent logic.
 
-4. **A richer interaction policy.** The next iteration extends VOI to joint information and question cost, learns a question policy from the trace logs, and adds multi-document intake with OCR. The trace format and the tool contract are designed to supply the training signal for that policy.
+4. **A richer interaction policy.** The shared-budget study in Section 4.7 shows that VOI changes coverage by only 0.16 points at eight questions, so the next iteration extends VOI to joint information and question cost and learns a question policy from the trace logs. It also adds multi-document intake with OCR. The trace format and the tool contract supply the training signal for that policy.
 
 5. **Broader coverage through schemas, not forks.** The twelve labour claims are data-driven schemas. Adding a new domain means adding a schema, a corpus slice, and a calculator, not editing the supervisor. That is the path to housing, family, or consumer disputes while keeping the auditability of the current design.
 
@@ -299,9 +327,11 @@ make demo           # scripted labour dialogues in the terminal
 make ui             # Streamlit workspace at http://127.0.0.1:8502
 make eval-api       # 3-expression model-backed matrix (needs LLM_API_KEY)
 make external-check # verify the DLawBench evaluation
+python3 eval/quick_baselines.py --api --limit 26 --budget 8  # six-policy question-selection study
+python3 report/plot_baselines.py
 ```
 
-<p class="caption">Table 11: Where the evidence lives.</p>
+<p class="caption">Table 12: Where the evidence lives.</p>
 
 | Material | Location |
 |---|---|
@@ -310,6 +340,7 @@ make external-check # verify the DLawBench evaluation
 | Verification probes | `runs/bench_v2/inject/summary.json` |
 | Freeze snapshot and diff | `runs/bench_v2/_freeze/` |
 | External evaluation | `runs/external/` and `external/dlawbench/` |
+| Question-selection study | `runs/quick_baselines_summary.csv`, `runs/quick_baselines_api.csv`, `report/Question_Selection_Supplement.md`, `report/figures/quick_baselines.png` |
 | Case set and schema | `data/eval/labor_cases_v2.json`, `data/elements.json`, `data/corpus/` |
 | Human-review protocol and report | `data/eval/human_review/`, `eval/human_review.py` |
 | Test suite and CI | `tests/`, `.github/workflows/ci.yml` |
@@ -320,5 +351,5 @@ The manifest in `runs/bench_v2/final/config.json` records the corpus version `94
 
 <figure class="appendix-figure">
 <img src="figures/lexflow_ui.png" alt="LexFlow Streamlit workspace">
-<figcaption>Figure 2: The Streamlit workspace after a dismissal consultation. The right panel shows the "impact of the latest correction" card (120,000 yuan, −30,000, fact revision v14) above the element path; the same six-agent pipeline serves the CLI and the evaluation harness.</figcaption>
+<figcaption>Figure 3: The Streamlit workspace after a dismissal consultation. The right panel shows the "impact of the latest correction" card (120,000 yuan, −30,000, fact revision v14) above the element path; the same six-agent pipeline serves the CLI and the evaluation harness.</figcaption>
 </figure>
