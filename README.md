@@ -185,7 +185,8 @@ make external-eval    # 重跑 30 例 × 3 策略（会覆盖 runs/external）
 
 | 数字 | 来源 | 真实口径 | 能不能写 |
 |---|---|---|---|
-| **99.3%** | `runs/bench_v2/api_test_revised/SUMMARY.md`（deepseek-flash） | 26 个**合成回归案例** × 3 表达 × API；2026-11-27 历史运行，当前提交未重跑（mock 行为 0 diff） | 可写，但必须带 “regression, not held-out” |
+| **98.0%** | `runs/bench_v2/final_api/SUMMARY.md`（deepseek-flash） | 26 个**合成回归案例** × 3 表达 × 4 条件；2026-12-15 代码提交 `13154cf` 的 matched run；`full` coverage 98.0%、formula agreement 97.8%（`gate_only` 97.1%/95.6%） | 可写，但必须带 “regression, not held-out” |
+| **99.3%** | `runs/bench_v2/api_test_revised/SUMMARY.md`（deepseek-flash） | 26 个**合成回归案例** × 3 表达 × API；2026-11-27 重构前历史运行（`full_no_voi` 条件），已被代码提交 `13154cf` 的 matched run 取代；只作历史对照 | 可写，但必须标 “historical, pre-refactor”，不能写成当前结果 |
 | **90.33%** | TravelAgent 仓库 | 另一个项目、另一个 domain；300/300 只有 1 次 `schedule.plan` | 不可搬到 LexFlow |
 | **46.2%** | `runs/external/summary.md` | DLawBench adapted，Elicitation，n=30，模拟律师/judge | 可写，但必须带 adapted/not official |
 | **65.5%** | 本 README 主表 | 26 例回归集、mock、最终事实覆盖 | 可写，但必须带 regression/not held-out |
@@ -203,11 +204,11 @@ make external-eval    # 重跑 30 例 × 3 策略（会覆盖 runs/external）
 
 ```bash
 # 核心系统零第三方依赖
-make check          # 154 tests + validate_cases + verifier 注入
+make check          # 175 tests + validate_cases + verifier 注入
 make eval           # 26 例 × 4 条件（mock），产出 runs/bench_v2/final/
 make human-review   # 计算/读取备忘录盲审 κ（当前为 author_reported）
 make external-check # 校验 DLawBench adapted run
-make eval-api       # 需要 LLM_API_KEY；同时生成 api−mock 配对表
+make eval-api       # 需要 LLM_API_KEY；3 表达版本；同时生成 api−mock 配对表
 make demo           # 终端演示
 
 # 可选：文档导出 / Streamlit UI
@@ -258,7 +259,7 @@ eval/
   snapshot.py    行为冻结快照与 diff
 data/eval/human_review/  盲审协议、分配模板、评分模板、作者报告
 external/dlawbench/     DLawBench adapted 适配层
-tests/           154 tests（可选导出依赖缺失时 skip）
+tests/           175 tests（可选导出依赖缺失时 skip）
 ```
 
 ---

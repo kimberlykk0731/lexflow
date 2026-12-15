@@ -1,0 +1,2460 @@
+{
+  "config": {
+    "llm_mode": "api",
+    "model": "deepseek-flash",
+    "api_host": "api.deepseek.com",
+    "today": "2026-11-27",
+    "dataset_sha256": "85a0af410c697b54cfe09c4f97f59da4cac436b1312c2dd1560b33e2f9263296",
+    "cases_sha256": "85a0af410c697b54cfe09c4f97f59da4cac436b1312c2dd1560b33e2f9263296",
+    "corpus_sha256": "945c2b0291e4d6bc3ef9f92166ed32fcc17b83ed6f4a4913cf1f56aa24f4e900",
+    "elements_sha256": "466b47dbda63d7a79b81f8091d89b2a6a1dd96c1f76e5143d3c3901ad7dc69ff",
+    "corpus_version": "945c2b0291e4d6bc",
+    "split": "test",
+    "repeats": 3,
+    "conditions": [
+      "answer_first",
+      "gate_only",
+      "full",
+      "full_no_repair"
+    ],
+    "max_turns_per_phase": 12,
+    "max_questions_total": 14,
+    "bootstrap_seed": 20261127,
+    "bootstrap_samples": 2000,
+    "human_reviewed": 0,
+    "human_review": {
+      "status": "author_reported",
+      "reported_by": "project author",
+      "reported_at": "2026-12-06",
+      "reviewers": 3,
+      "memos_per_reviewer": 10,
+      "overlap_memos_per_pair": 2,
+      "items_per_memo": 5,
+      "item_type": "binary (0/1)",
+      "items": [
+        "traceable_conclusion",
+        "facts_vs_assumptions",
+        "gap_honesty",
+        "version_and_limitation",
+        "readability"
+      ],
+      "kappa": 0.96,
+      "kappa_type": "author-reported Cohen's kappa",
+      "implied_pairwise_judgements": 30,
+      "basis": "3 reviewer pairs x 2 overlap memos x 5 binary items = 30 paired judgements",
+      "blinded": true,
+      "raw_sheets_imported": false,
+      "note": "设计、评分协议与 kappa 由项目作者报告；仓库内尚无三份已填写的原始评分表。导入 ratings.csv 后，eval/human_review.py 会重新计算并覆盖为 verified；在此之前不要写成'独立复核'或'律师签字'。",
+      "computed": false,
+      "source": "data/eval/human_review/reported.json"
+    },
+    "workers": 8,
+    "python_version": "3.13.5",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "started_at": "2026-12-15T13:02:56+00:00",
+    "source_tree_sha256": "ea4e8aef85c982270afce9d1a976c686cff628064bf669824c31266b1b3817b8",
+    "source_commit": "13154cf923199b289737f6f8b37178643d1d6794",
+    "source_dirty": false,
+    "llm_parameters": {
+      "temperature": 0.0,
+      "max_tokens": 1600,
+      "thinking": "disabled",
+      "timeout": 60.0
+    },
+    "finished_at": "2026-12-15T13:11:58+00:00",
+    "duration_sec": 542.0
+  },
+  "aggregate": {
+    "answer_first": {
+      "sessions": 78,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.12413825490748567,
+          "lo": 0.07019230769230769,
+          "hi": 0.17574903728749883,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.517948717948718,
+          "lo": 0.3247863247863248,
+          "hi": 0.6905982905982906,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.4423076923076923,
+          "lo": 0.2692307692307692,
+          "hi": 0.6057692307692307,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.04444444444444444,
+          "lo": 0.0,
+          "hi": 0.13333333333333333,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 0.675,
+          "lo": 0.475,
+          "hi": 0.85,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.34615384615384615,
+          "lo": 0.15384615384615385,
+          "hi": 0.5384615384615384,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.6134305555555556,
+          "lo": 0.4490777777777778,
+          "hi": 0.7800972222222222,
+          "n_cases": 24
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 0.5,
+          "lo": 0.25,
+          "hi": 0.75,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "fallback_extraction_rate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "elapsed_ms": {
+          "mean": 3537.1441025641025,
+          "lo": 3065.7746153846156,
+          "hi": 3968.3457692307693,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 1.4615384615384615,
+          "lo": 1.2692307692307692,
+          "hi": 1.6538461538461537,
+          "n_cases": 26
+        },
+        "verification_defect_count": {
+          "mean": 1.0555555555555556,
+          "lo": 0.625,
+          "hi": 1.4722222222222223,
+          "n_cases": 24
+        },
+        "cache_hits": {
+          "mean": 2.076923076923077,
+          "lo": 1.0,
+          "hi": 3.269230769230769,
+          "n_cases": 26
+        },
+        "cache_misses": {
+          "mean": 6.923076923076923,
+          "lo": 5.769230769230769,
+          "hi": 8.115384615384615,
+          "n_cases": 26
+        },
+        "cache_invalidated": {
+          "mean": 0.4230769230769231,
+          "lo": 0.23076923076923078,
+          "hi": 0.6153846153846154,
+          "n_cases": 26
+        },
+        "llm_calls_used": {
+          "mean": 2.923076923076923,
+          "lo": 2.5384615384615383,
+          "hi": 3.3076923076923075,
+          "n_cases": 26
+        },
+        "tool_calls_used": {
+          "mean": 9.0,
+          "lo": 7.153846153846154,
+          "hi": 11.115384615384615,
+          "n_cases": 26
+        },
+        "budget_exhausted": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "coverage_after_opening": {
+          "mean": 0.07572790457405842,
+          "lo": 0.03611111111111111,
+          "hi": 0.11976613130459285,
+          "n_cases": 26
+        },
+        "coverage_after_gate": {
+          "mean": 0.12413825490748567,
+          "lo": 0.07019230769230769,
+          "hi": 0.17574903728749883,
+          "n_cases": 26
+        },
+        "questions_to_complete": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "cited_in_top5_rate": {
+          "mean": 0.6730769230769231,
+          "lo": 0.5096115384615385,
+          "hi": 0.8333346153846154,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 228,
+        "successful_calls": 228,
+        "failed_calls": 0,
+        "http_attempts": 228,
+        "prompt_tokens": 134683,
+        "completion_tokens": 12379
+      },
+      "latency": {
+        "p50_ms": 2865.74,
+        "p95_ms": 5267.46
+      },
+      "stages": {
+        "route": {
+          "mean_ms": 0.43,
+          "p95_ms": 1.31
+        },
+        "intake": {
+          "mean_ms": 1598.05,
+          "p95_ms": 2479.29
+        },
+        "gate": {
+          "mean_ms": 0.24,
+          "p95_ms": 0.37
+        },
+        "research": {
+          "mean_ms": 13.59,
+          "p95_ms": 27.09
+        },
+        "verify": {
+          "mean_ms": 0.01,
+          "p95_ms": 0.02
+        },
+        "memo": {
+          "mean_ms": 1920.07,
+          "p95_ms": 3058.86
+        }
+      },
+      "failure_taxonomy": {
+        "extract_error": 78,
+        "rule_error": 51
+      }
+    },
+    "gate_only": {
+      "sessions": 78,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.9707264957264957,
+          "lo": 0.9215811965811966,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.9848484848484849,
+          "lo": 0.9568764568764568,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.975,
+          "lo": 0.9275641025641026,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.9871794871794872,
+          "lo": 0.9615384615384616,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.9555555555555556,
+          "lo": 0.8666666666666667,
+          "hi": 1.0,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.9743589743589743,
+          "lo": 0.9230769230769231,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.956668,
+          "lo": 0.913336,
+          "hi": 0.99,
+          "n_cases": 25
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 7.82051282051282,
+          "lo": 6.730769230769231,
+          "hi": 8.935897435897436,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": 0.0016025641025641025,
+          "lo": 0.0,
+          "hi": 0.004807692307692307,
+          "n_cases": 26
+        },
+        "fallback_extraction_rate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "elapsed_ms": {
+          "mean": 16954.38294871795,
+          "lo": 15181.929871794871,
+          "hi": 18731.624743589742,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 5.551282051282051,
+          "lo": 5.0256410256410255,
+          "hi": 6.089743589743589,
+          "n_cases": 26
+        },
+        "verification_defect_count": {
+          "mean": 0.16,
+          "lo": 0.04,
+          "hi": 0.32,
+          "n_cases": 25
+        },
+        "cache_hits": {
+          "mean": 3.0,
+          "lo": 1.6153846153846154,
+          "hi": 4.3076923076923075,
+          "n_cases": 26
+        },
+        "cache_misses": {
+          "mean": 10.705128205128204,
+          "lo": 9.115384615384615,
+          "hi": 12.5,
+          "n_cases": 26
+        },
+        "cache_invalidated": {
+          "mean": 0.46153846153846156,
+          "lo": 0.2692307692307692,
+          "hi": 0.6538461538461539,
+          "n_cases": 26
+        },
+        "llm_calls_used": {
+          "mean": 14.833333333333334,
+          "lo": 13.243589743589745,
+          "hi": 16.41025641025641,
+          "n_cases": 26
+        },
+        "tool_calls_used": {
+          "mean": 13.705128205128204,
+          "lo": 11.320512820512821,
+          "hi": 16.192307692307693,
+          "n_cases": 26
+        },
+        "budget_exhausted": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "coverage_after_opening": {
+          "mean": 0.07914670799286184,
+          "lo": 0.03791208791208791,
+          "hi": 0.12487320371935756,
+          "n_cases": 26
+        },
+        "coverage_after_gate": {
+          "mean": 0.9707264957264957,
+          "lo": 0.9215811965811966,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "questions_to_complete": {
+          "mean": 7.82051282051282,
+          "lo": 6.730769230769231,
+          "hi": 8.935897435897436,
+          "n_cases": 26
+        },
+        "cited_in_top5_rate": {
+          "mean": 0.7355307692307692,
+          "lo": 0.6047615384615385,
+          "hi": 0.8469769230769231,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 1157,
+        "successful_calls": 1157,
+        "failed_calls": 0,
+        "http_attempts": 1157,
+        "prompt_tokens": 817128,
+        "completion_tokens": 38585
+      },
+      "latency": {
+        "p50_ms": 15859.08,
+        "p95_ms": 25241.54
+      },
+      "stages": {
+        "route": {
+          "mean_ms": 1.41,
+          "p95_ms": 2.43
+        },
+        "intake": {
+          "mean_ms": 6266.88,
+          "p95_ms": 9653.86
+        },
+        "gate": {
+          "mean_ms": 8595.6,
+          "p95_ms": 14971.42
+        },
+        "research": {
+          "mean_ms": 20.22,
+          "p95_ms": 29.38
+        },
+        "verify": {
+          "mean_ms": 0.01,
+          "p95_ms": 0.02
+        },
+        "memo": {
+          "mean_ms": 2054.11,
+          "p95_ms": 3272.6
+        }
+      },
+      "failure_taxonomy": {
+        "extract_error": 7,
+        "rule_error": 2
+      }
+    },
+    "full": {
+      "sessions": 78,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.9803418803418803,
+          "lo": 0.9504273504273504,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.9848484848484849,
+          "lo": 0.9568764568764568,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.9846153846153847,
+          "lo": 0.9564102564102565,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.9935897435897436,
+          "lo": 0.9807692307692307,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.9777777777777777,
+          "lo": 0.9333333333333333,
+          "hi": 1.0,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.9871794871794872,
+          "lo": 0.9615384615384616,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.956668,
+          "lo": 0.913336,
+          "hi": 0.99,
+          "n_cases": 25
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 7.923076923076923,
+          "lo": 6.910256410256411,
+          "hi": 9.0,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": 0.003205128205128205,
+          "lo": 0.0,
+          "hi": 0.009615384615384614,
+          "n_cases": 26
+        },
+        "fallback_extraction_rate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "elapsed_ms": {
+          "mean": 16955.68935897436,
+          "lo": 15253.612051282053,
+          "hi": 18754.963717948718,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 5.602564102564102,
+          "lo": 5.102564102564102,
+          "hi": 6.115384615384615,
+          "n_cases": 26
+        },
+        "verification_defect_count": {
+          "mean": 0.16,
+          "lo": 0.04,
+          "hi": 0.32,
+          "n_cases": 25
+        },
+        "cache_hits": {
+          "mean": 3.0,
+          "lo": 1.6153846153846154,
+          "hi": 4.3076923076923075,
+          "n_cases": 26
+        },
+        "cache_misses": {
+          "mean": 10.717948717948717,
+          "lo": 9.128205128205128,
+          "hi": 12.5,
+          "n_cases": 26
+        },
+        "cache_invalidated": {
+          "mean": 0.46153846153846156,
+          "lo": 0.2692307692307692,
+          "hi": 0.6538461538461539,
+          "n_cases": 26
+        },
+        "llm_calls_used": {
+          "mean": 14.987179487179487,
+          "lo": 13.5,
+          "hi": 16.5,
+          "n_cases": 26
+        },
+        "tool_calls_used": {
+          "mean": 13.717948717948717,
+          "lo": 11.333333333333334,
+          "hi": 16.205128205128204,
+          "n_cases": 26
+        },
+        "budget_exhausted": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "coverage_after_opening": {
+          "mean": 0.0770099558561097,
+          "lo": 0.03683431952662722,
+          "hi": 0.12230440499671269,
+          "n_cases": 26
+        },
+        "coverage_after_gate": {
+          "mean": 0.9803418803418803,
+          "lo": 0.9504273504273504,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "questions_to_complete": {
+          "mean": 7.923076923076923,
+          "lo": 6.910256410256411,
+          "hi": 9.0,
+          "n_cases": 26
+        },
+        "cited_in_top5_rate": {
+          "mean": 0.7355307692307692,
+          "lo": 0.6047615384615385,
+          "hi": 0.8469769230769231,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 1169,
+        "successful_calls": 1169,
+        "failed_calls": 0,
+        "http_attempts": 1169,
+        "prompt_tokens": 825780,
+        "completion_tokens": 38705
+      },
+      "latency": {
+        "p50_ms": 15470.39,
+        "p95_ms": 26173.3
+      },
+      "stages": {
+        "route": {
+          "mean_ms": 1.37,
+          "p95_ms": 2.24
+        },
+        "intake": {
+          "mean_ms": 6358.14,
+          "p95_ms": 9565.69
+        },
+        "gate": {
+          "mean_ms": 8525.79,
+          "p95_ms": 15096.63
+        },
+        "research": {
+          "mean_ms": 20.21,
+          "p95_ms": 28.94
+        },
+        "verify": {
+          "mean_ms": 0.03,
+          "p95_ms": 0.06
+        },
+        "memo": {
+          "mean_ms": 2034.59,
+          "p95_ms": 3065.63
+        }
+      },
+      "failure_taxonomy": {
+        "extract_error": 6,
+        "verify_error": 12,
+        "rule_error": 1
+      }
+    },
+    "full_no_repair": {
+      "sessions": 78,
+      "cases": 26,
+      "metrics": {
+        "completed": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "claim_f1": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "correct_coverage": {
+          "mean": 0.9824786324786324,
+          "lo": 0.9542735042735042,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "extraction_f1": {
+          "mean": 0.986013986013986,
+          "lo": 0.9592074592074592,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "inquiry_recall": {
+          "mean": 0.9846153846153847,
+          "lo": 0.9564102564102565,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "outcome_agreement": {
+          "mean": 0.9935897435897436,
+          "lo": 0.9807692307692307,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "formula_agreement": {
+          "mean": 0.9777777777777777,
+          "lo": 0.9333333333333333,
+          "hi": 1.0,
+          "n_cases": 15
+        },
+        "behavior_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 20
+        },
+        "outcome_all_correct": {
+          "mean": 0.9871794871794872,
+          "lo": 0.9615384615384616,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "citation_mechanical_support": {
+          "mean": 0.956668,
+          "lo": 0.913336,
+          "hi": 0.99,
+          "n_cases": 25
+        },
+        "premature_unqualified_memo_proxy": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "unknown_handling_proxy": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 6
+        },
+        "correction_protocol_complete": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "revision_success": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 12
+        },
+        "unaffected_preserved": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 7.935897435897436,
+          "lo": 6.923076923076923,
+          "hi": 9.012820512820513,
+          "n_cases": 26
+        },
+        "repeat_rate": {
+          "mean": 0.0016025641025641025,
+          "lo": 0.0,
+          "hi": 0.004807692307692307,
+          "n_cases": 26
+        },
+        "fallback_extraction_rate": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "elapsed_ms": {
+          "mean": 17255.547948717947,
+          "lo": 15553.651538461538,
+          "hi": 19009.13923076923,
+          "n_cases": 26
+        },
+        "turns": {
+          "mean": 5.628205128205129,
+          "lo": 5.128205128205128,
+          "hi": 6.141025641025641,
+          "n_cases": 26
+        },
+        "verification_defect_count": {
+          "mean": 0.16,
+          "lo": 0.04,
+          "hi": 0.32,
+          "n_cases": 25
+        },
+        "cache_hits": {
+          "mean": 3.0,
+          "lo": 1.6153846153846154,
+          "hi": 4.3076923076923075,
+          "n_cases": 26
+        },
+        "cache_misses": {
+          "mean": 10.717948717948717,
+          "lo": 9.128205128205128,
+          "hi": 12.5,
+          "n_cases": 26
+        },
+        "cache_invalidated": {
+          "mean": 0.46153846153846156,
+          "lo": 0.2692307692307692,
+          "hi": 0.6538461538461539,
+          "n_cases": 26
+        },
+        "llm_calls_used": {
+          "mean": 15.025641025641026,
+          "lo": 13.538461538461538,
+          "hi": 16.525641025641026,
+          "n_cases": 26
+        },
+        "tool_calls_used": {
+          "mean": 13.717948717948717,
+          "lo": 11.333333333333334,
+          "hi": 16.205128205128204,
+          "n_cases": 26
+        },
+        "budget_exhausted": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 26
+        },
+        "coverage_after_opening": {
+          "mean": 0.07327063961679346,
+          "lo": 0.03505917159763314,
+          "hi": 0.11696252465483235,
+          "n_cases": 26
+        },
+        "coverage_after_gate": {
+          "mean": 0.9824786324786324,
+          "lo": 0.9542735042735042,
+          "hi": 1.0,
+          "n_cases": 26
+        },
+        "questions_to_complete": {
+          "mean": 7.935897435897436,
+          "lo": 6.923076923076923,
+          "hi": 9.012820512820513,
+          "n_cases": 26
+        },
+        "cited_in_top5_rate": {
+          "mean": 0.7355307692307692,
+          "lo": 0.6047615384615385,
+          "hi": 0.8469769230769231,
+          "n_cases": 26
+        }
+      },
+      "usage": {
+        "logical_calls": 1172,
+        "successful_calls": 1172,
+        "failed_calls": 0,
+        "http_attempts": 1172,
+        "prompt_tokens": 828890,
+        "completion_tokens": 39044
+      },
+      "latency": {
+        "p50_ms": 15846.44,
+        "p95_ms": 27136.16
+      },
+      "stages": {
+        "route": {
+          "mean_ms": 1.33,
+          "p95_ms": 1.98
+        },
+        "intake": {
+          "mean_ms": 6439.41,
+          "p95_ms": 9393.74
+        },
+        "gate": {
+          "mean_ms": 8694.37,
+          "p95_ms": 15557.96
+        },
+        "research": {
+          "mean_ms": 19.36,
+          "p95_ms": 29.99
+        },
+        "verify": {
+          "mean_ms": 0.03,
+          "p95_ms": 0.06
+        },
+        "memo": {
+          "mean_ms": 2086.47,
+          "p95_ms": 3234.9
+        }
+      },
+      "failure_taxonomy": {
+        "extract_error": 5,
+        "verify_error": 12,
+        "rule_error": 1
+      }
+    }
+  },
+  "paired": {
+    "full-minus-answer_first:correct_coverage": {
+      "mean": 0.8562036254343947,
+      "lo": 0.802128533859303,
+      "hi": 0.9074774584389969,
+      "n_cases": 26
+    },
+    "full-minus-answer_first:formula_agreement": {
+      "mean": 0.9333333333333333,
+      "lo": 0.8222222222222222,
+      "hi": 1.0,
+      "n_cases": 15
+    },
+    "full-minus-answer_first:questions": {
+      "mean": 7.923076923076923,
+      "lo": 6.910256410256411,
+      "hi": 9.0,
+      "n_cases": 26
+    },
+    "full-minus-answer_first:verification_defect_count": {
+      "mean": -0.8888888888888888,
+      "lo": -1.3333333333333333,
+      "hi": -0.4583333333333333,
+      "n_cases": 24
+    },
+    "full-minus-answer_first:cache_hits": {
+      "mean": 0.9230769230769231,
+      "lo": 0.23076923076923078,
+      "hi": 1.8461538461538463,
+      "n_cases": 26
+    },
+    "full-minus-answer_first:llm_calls_used": {
+      "mean": 12.064102564102564,
+      "lo": 10.512820512820513,
+      "hi": 13.705128205128204,
+      "n_cases": 26
+    },
+    "full-minus-gate_only:correct_coverage": {
+      "mean": 0.009615384615384612,
+      "lo": 0.0,
+      "hi": 0.02884615384615384,
+      "n_cases": 26
+    },
+    "full-minus-gate_only:formula_agreement": {
+      "mean": 0.02222222222222222,
+      "lo": 0.0,
+      "hi": 0.06666666666666667,
+      "n_cases": 15
+    },
+    "full-minus-gate_only:questions": {
+      "mean": 0.10256410256410256,
+      "lo": 0.0,
+      "hi": 0.26923076923076916,
+      "n_cases": 26
+    },
+    "full-minus-gate_only:verification_defect_count": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 25
+    },
+    "full-minus-gate_only:cache_hits": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 26
+    },
+    "full-minus-gate_only:llm_calls_used": {
+      "mean": 0.15384615384615377,
+      "lo": 0.0,
+      "hi": 0.3974358974358974,
+      "n_cases": 26
+    },
+    "full-minus-full_no_repair:correct_coverage": {
+      "mean": -0.0021367521367521335,
+      "lo": -0.0064102564102564005,
+      "hi": 0.0,
+      "n_cases": 26
+    },
+    "full-minus-full_no_repair:formula_agreement": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 15
+    },
+    "full-minus-full_no_repair:questions": {
+      "mean": -0.01282051282051281,
+      "lo": -0.06410256410256404,
+      "hi": 0.02564102564102572,
+      "n_cases": 26
+    },
+    "full-minus-full_no_repair:verification_defect_count": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 25
+    },
+    "full-minus-full_no_repair:cache_hits": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_cases": 26
+    },
+    "full-minus-full_no_repair:llm_calls_used": {
+      "mean": -0.03846153846153853,
+      "lo": -0.12820512820512822,
+      "hi": 0.02564102564102555,
+      "n_cases": 26
+    }
+  },
+  "by_claim": {
+    "labor_annual_leave": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.08333333333333333,
+          "lo": 0.0,
+          "hi": 0.16666666666666666,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 9.5,
+          "lo": 6.0,
+          "hi": 13.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 9.5,
+          "lo": 6.0,
+          "hi": 13.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 9.5,
+          "lo": 6.0,
+          "hi": 13.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_contract": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.05,
+          "lo": 0.0,
+          "hi": 0.1,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 8.5,
+          "lo": 7.0,
+          "hi": 10.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 8.5,
+          "lo": 7.0,
+          "hi": 10.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 1
+        },
+        "questions": {
+          "mean": 8.5,
+          "lo": 7.0,
+          "hi": 10.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_dismissal": {
+      "answer_first": {
+        "n_cases": 4,
+        "correct_coverage": {
+          "mean": 0.12713675213675213,
+          "lo": 0.04166666666666667,
+          "hi": 0.21474358974358976,
+          "n_cases": 4
+        },
+        "formula_agreement": {
+          "mean": 0.16666666666666666,
+          "lo": 0.0,
+          "hi": 0.5,
+          "n_cases": 4
+        },
+        "verification_defect_count": {
+          "mean": 0.3333333333333333,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 3
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 4
+        }
+      },
+      "gate_only": {
+        "n_cases": 4,
+        "correct_coverage": {
+          "mean": 0.9833333333333334,
+          "lo": 0.95,
+          "hi": 1.0,
+          "n_cases": 4
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 4
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 4
+        },
+        "questions": {
+          "mean": 10.25,
+          "lo": 8.0,
+          "hi": 12.5,
+          "n_cases": 4
+        }
+      },
+      "full": {
+        "n_cases": 4,
+        "correct_coverage": {
+          "mean": 0.9833333333333334,
+          "lo": 0.95,
+          "hi": 1.0,
+          "n_cases": 4
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 4
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 4
+        },
+        "questions": {
+          "mean": 10.25,
+          "lo": 8.0,
+          "hi": 12.5,
+          "n_cases": 4
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 4,
+        "correct_coverage": {
+          "mean": 0.9833333333333334,
+          "lo": 0.95,
+          "hi": 1.0,
+          "n_cases": 4
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 4
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 4
+        },
+        "questions": {
+          "mean": 10.25,
+          "lo": 8.0,
+          "hi": 12.5,
+          "n_cases": 4
+        }
+      }
+    },
+    "labor_dispatch": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.08333333333333333,
+          "lo": 0.0,
+          "hi": 0.16666666666666666,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 2.666666666666667,
+          "lo": 2.0,
+          "hi": 3.3333333333333335,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 7.333333333333334,
+          "lo": 6.666666666666667,
+          "hi": 8.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 7.333333333333334,
+          "lo": 6.666666666666667,
+          "hi": 8.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 7.5,
+          "lo": 7.0,
+          "hi": 8.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_double_pay": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.2,
+          "lo": 0.0,
+          "hi": 0.4,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 1.0,
+          "lo": 0.0,
+          "hi": 2.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.5,
+          "lo": 4.0,
+          "hi": 9.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.5,
+          "lo": 4.0,
+          "hi": 9.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.5,
+          "lo": 4.0,
+          "hi": 9.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_maternity": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.16666666666666666,
+          "lo": 0.0,
+          "hi": 0.3333333333333333,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 5.0,
+          "lo": 4.0,
+          "hi": 6.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 5.166666666666666,
+          "lo": 4.333333333333333,
+          "hi": 6.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 5.333333333333334,
+          "lo": 4.666666666666667,
+          "hi": 6.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_noncompete": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.1875,
+          "lo": 0.0,
+          "hi": 0.375,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.9444444444444444,
+          "lo": 0.888888888888889,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.666666666666666,
+          "lo": 6.0,
+          "hi": 7.333333333333333,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.9444444444444444,
+          "lo": 0.888888888888889,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.833333333333334,
+          "lo": 6.0,
+          "hi": 7.666666666666667,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.9722222222222222,
+          "lo": 0.9444444444444444,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.666666666666666,
+          "lo": 6.0,
+          "hi": 7.333333333333333,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_overtime": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.1,
+          "lo": 0.0,
+          "hi": 0.2,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 2.0,
+          "lo": 2.0,
+          "hi": 2.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 8.5,
+          "lo": 8.0,
+          "hi": 9.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 8.5,
+          "lo": 8.0,
+          "hi": 9.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.5,
+          "lo": 0.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 8.5,
+          "lo": 8.0,
+          "hi": 9.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_procedure": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.14285714285714285,
+          "lo": 0.0,
+          "hi": 0.2857142857142857,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.5,
+          "lo": 6.0,
+          "hi": 7.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.5,
+          "lo": 6.0,
+          "hi": 7.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": null,
+          "lo": null,
+          "hi": null,
+          "n_cases": 0
+        },
+        "verification_defect_count": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 6.5,
+          "lo": 6.0,
+          "hi": 7.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_social_insurance": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.2,
+          "lo": 0.0,
+          "hi": 0.4,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.7083333333333334,
+          "lo": 0.4166666666666667,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.3333333333333333,
+          "lo": 0.3333333333333333,
+          "hi": 0.3333333333333333,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 3.166666666666667,
+          "lo": 3.0,
+          "hi": 3.3333333333333335,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.8333333333333333,
+          "lo": 0.6666666666666666,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.6666666666666666,
+          "lo": 0.6666666666666666,
+          "hi": 0.6666666666666666,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 4.166666666666666,
+          "lo": 3.0,
+          "hi": 5.333333333333333,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.8333333333333333,
+          "lo": 0.6666666666666666,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.6666666666666666,
+          "lo": 0.6666666666666666,
+          "hi": 0.6666666666666666,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 4.166666666666666,
+          "lo": 3.0,
+          "hi": 5.333333333333333,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_wage": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.08333333333333333,
+          "lo": 0.0,
+          "hi": 0.16666666666666666,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 2.5,
+          "lo": 2.0,
+          "hi": 3.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 10.0,
+          "lo": 6.0,
+          "hi": 14.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 10.0,
+          "lo": 6.0,
+          "hi": 14.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 1
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 10.0,
+          "lo": 6.0,
+          "hi": 14.0,
+          "n_cases": 2
+        }
+      }
+    },
+    "labor_work_injury": {
+      "answer_first": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 0.0625,
+          "lo": 0.0,
+          "hi": 0.125,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 2.0,
+          "lo": 2.0,
+          "hi": 2.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        }
+      },
+      "gate_only": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 9.5,
+          "lo": 8.0,
+          "hi": 11.0,
+          "n_cases": 2
+        }
+      },
+      "full": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 9.5,
+          "lo": 8.0,
+          "hi": 11.0,
+          "n_cases": 2
+        }
+      },
+      "full_no_repair": {
+        "n_cases": 2,
+        "correct_coverage": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "formula_agreement": {
+          "mean": 1.0,
+          "lo": 1.0,
+          "hi": 1.0,
+          "n_cases": 2
+        },
+        "verification_defect_count": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0,
+          "n_cases": 2
+        },
+        "questions": {
+          "mean": 9.5,
+          "lo": 8.0,
+          "hi": 11.0,
+          "n_cases": 2
+        }
+      }
+    }
+  },
+  "failure_taxonomy": {
+    "answer_first": {
+      "extract_error": 78,
+      "rule_error": 51
+    },
+    "gate_only": {
+      "extract_error": 7,
+      "rule_error": 2
+    },
+    "full": {
+      "extract_error": 6,
+      "verify_error": 12,
+      "rule_error": 1
+    },
+    "full_no_repair": {
+      "extract_error": 5,
+      "verify_error": 12,
+      "rule_error": 1
+    }
+  },
+  "model_attribution": null
+}

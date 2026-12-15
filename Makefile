@@ -6,7 +6,7 @@ PY := python3
 help:
 	@echo "make check      # unittest + validate_cases + verifier injection bench"
 	@echo "make eval       # 26 test cases x 4 conditions (mock) -> runs/bench_v2/final"
-	@echo "make eval-api   # same matrix with a real model (needs LLM_API_KEY)"
+	@echo "make eval-api   # 3-expression model-backed matrix (needs LLM_API_KEY)"
 	@echo "make human-review  # compute/report the memo blind review"
 	@echo "make external-eval # DLawBench adapted run (30 CN cases, 3 policies)"
 	@echo "make demo       # terminal demo"
@@ -41,8 +41,8 @@ eval: human-review inject
 
 eval-api:
 	PYTHONPATH=$(PYTHONPATH) $(PY) eval/run_evals_v2.py --split test --llm api \
-		--repeats 1 --conditions answer_first,gate_only,full,full_no_repair \
-		--skip-router --out runs/bench_v2/final_api
+		--repeats 3 --conditions answer_first,gate_only,full,full_no_repair \
+		--skip-router --workers 8 --out runs/bench_v2/final_api
 	$(PY) eval/compare_models.py --api runs/bench_v2/final_api \
 		--mock runs/bench_v2/final --out runs/bench_v2/model_attribution.json
 
