@@ -1,5 +1,9 @@
 # LexFlow — 先问再答的劳动争议咨询 Agent
 
+**补充实验** · [英文报告与图表](report/Question_Selection_Supplement.md) · [六组汇总](runs/quick_baselines_summary.csv) · [156 条逐例结果](runs/quick_baselines_api.csv) · [矢量图 PDF](report/figures/quick_baselines.pdf)
+
+在 26 个脚本案例中，每例最多追问 8 个问题，LexFlow 的关键事实披露覆盖率为 90.96%，DeepSeek 为 78.23%。关闭 VOI 后，LexFlow 为 90.80%。该指标只衡量追问获得的信息。
+
 一个面向**劳动争议咨询**（不是法条检索）的确定性编排 Agent：先判断“现有事实够不够下结论”，
 缺关键事实就追问；事实齐备后用规则层算金额与期限、按案发日选法条版本、生成带引用与信息缺口的
 备忘录；当事人更正事实后重算，而不是沿用旧结论。LLM 只负责抽取、分诊消歧、追问措辞和白话解释，

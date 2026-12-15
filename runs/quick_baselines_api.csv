@@ -1,0 +1,157 @@
+﻿case,method,questions,keys,coverage@0,coverage@1,coverage@2,coverage@3,coverage@4,coverage@5,coverage@6,coverage@7,coverage@8
+B02,fixed,8,dismiss_date who_initiated stated_reason rule_publicized rule_exists misconduct_proof training_or_transfer rule_democratic,0.1538,0.2308,0.2308,0.2308,0.3077,0.3846,0.4615,0.4615,0.5385
+B02,random,8,claim_type stated_reason rule_publicized who_initiated employer dismiss_date training_or_transfer arbitration_filed,0.1538,0.2308,0.2308,0.3077,0.3077,0.3846,0.4615,0.4615,0.4615
+B02,full_no_voi,8,dismiss_date rule_publicized rule_exists misconduct_proof rule_democratic union_notified start_date monthly_wage,0.1538,0.2308,0.3077,0.3846,0.4615,0.5385,0.6154,0.6923,0.7692
+B02,full,8,dismiss_date rule_publicized rule_exists misconduct_proof rule_democratic union_notified start_date monthly_wage,0.1538,0.2308,0.3077,0.3846,0.4615,0.5385,0.6154,0.6923,0.7692
+B02,llm,8,misconduct_proof rule_publicized start_date monthly_wage dismiss_date compensation_paid rule_democratic union_notified,0.1538,0.2308,0.3077,0.3846,0.4615,0.5385,0.5385,0.6154,0.6923
+B02,rag,8,misconduct_proof rule_publicized start_date monthly_wage dismiss_date compensation_paid rule_democratic union_notified,0.1538,0.2308,0.3077,0.3846,0.4615,0.5385,0.5385,0.6154,0.6923
+B03,fixed,8,dismiss_date wage_owed who_initiated stated_reason wage_period wage_type rule_publicized rule_exists,0.0,0.0667,0.1333,0.2,0.2667,0.3333,0.4,0.4,0.4
+B03,random,8,stated_reason start_date union_notified reduced_salary wage_period wage_owed training_or_transfer contract_expired,0.0,0.0667,0.1333,0.2,0.2,0.2667,0.3333,0.4,0.4
+B03,full_no_voi,8,dismiss_date wage_period wage_owed who_initiated stated_reason wage_type training_or_transfer monthly_wage,0.0,0.0667,0.1333,0.2,0.2667,0.3333,0.4,0.4667,0.5333
+B03,full,8,dismiss_date wage_period wage_owed who_initiated stated_reason wage_type training_or_transfer monthly_wage,0.0,0.0667,0.1333,0.2,0.2667,0.3333,0.4,0.4667,0.5333
+B03,llm,8,who_initiated stated_reason training_or_transfer notice_30d dismiss_date wage_owed start_date monthly_wage,0.0,0.0667,0.1333,0.2,0.2667,0.3333,0.4,0.4667,0.5333
+B03,rag,8,who_initiated wage_owed stated_reason wage_period training_or_transfer notice_30d start_date monthly_wage,0.0,0.0667,0.1333,0.2,0.2667,0.3333,0.4,0.4667,0.5333
+B05,fixed,8,wage_owed wage_period wage_type wage_reason wage_evidence monthly_wage start_date reduced_salary,0.0,0.1667,0.3333,0.5,0.5,0.6667,0.8333,1.0,1.0
+B05,random,8,start_date arbitration_filed wage_type monthly_wage wage_period wage_evidence wage_owed wage_reason,0.0,0.1667,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0
+B05,full_no_voi,6,wage_period wage_owed wage_type monthly_wage wage_evidence start_date,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B05,full,6,wage_period wage_owed wage_type monthly_wage wage_evidence start_date,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B05,llm,8,wage_owed wage_evidence wage_period employer wage_type arbitration_filed wage_reason monthly_wage,0.0,0.1667,0.3333,0.5,0.5,0.6667,0.6667,0.6667,0.8333
+B05,rag,8,wage_owed wage_period employer wage_evidence wage_type arbitration_filed wage_reason reduced_salary,0.0,0.1667,0.3333,0.3333,0.5,0.6667,0.6667,0.6667,0.6667
+B06,fixed,8,overtime_exists wage_owed wage_period work_schedule wage_type overtime_period overtime_hours_weekday overtime_hours_rest,0.0,0.0714,0.1429,0.2143,0.2857,0.3571,0.4286,0.5,0.5714
+B06,random,8,wage_owed monthly_wage employer wage_evidence overtime_hours_holiday wage_type wage_reason overtime_period,0.0,0.0714,0.1429,0.1429,0.2143,0.2857,0.3571,0.3571,0.4286
+B06,full_no_voi,8,wage_period wage_owed work_schedule overtime_period overtime_hours_weekday overtime_hours_rest overtime_hours_holiday overtime_evidence,0.0,0.0714,0.1429,0.2143,0.2857,0.3571,0.4286,0.5,0.5714
+B06,full,8,wage_period overtime_exists wage_owed work_schedule wage_type overtime_period overtime_hours_weekday overtime_hours_rest,0.0,0.0714,0.1429,0.2143,0.2857,0.3571,0.4286,0.5,0.5714
+B06,llm,8,overtime_exists wage_owed wage_period wage_type work_schedule wage_reason wage_evidence overtime_evidence,0.0,0.0714,0.1429,0.2143,0.2857,0.3571,0.3571,0.4286,0.5
+B06,rag,8,wage_type overtime_exists wage_period work_schedule wage_reason overtime_paid wage_evidence overtime_evidence,0.0,0.0714,0.1429,0.2143,0.2857,0.2857,0.3571,0.4286,0.5
+B08,fixed,8,overtime_exists work_schedule overtime_period overtime_hours_weekday overtime_hours_rest overtime_hours_holiday overtime_evidence overtime_paid,0.2,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.8
+B08,random,8,overtime_hours_holiday overtime_evidence overtime_hours_rest arbitration_filed overtime_period overtime_exists overtime_hours_weekday work_schedule,0.2,0.3,0.4,0.5,0.5,0.6,0.6,0.7,0.8
+B08,full_no_voi,8,overtime_exists work_schedule overtime_period overtime_hours_weekday overtime_hours_rest overtime_hours_holiday overtime_evidence monthly_wage,0.2,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9
+B08,full,8,overtime_exists work_schedule overtime_period overtime_hours_weekday monthly_wage overtime_hours_rest overtime_hours_holiday overtime_evidence,0.2,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9
+B08,llm,8,work_schedule overtime_exists overtime_period monthly_wage overtime_hours_weekday overtime_hours_rest overtime_hours_holiday overtime_paid,0.2,0.3,0.3,0.4,0.5,0.6,0.7,0.8,0.8
+B08,rag,8,work_schedule overtime_exists overtime_period monthly_wage overtime_hours_weekday overtime_hours_rest overtime_paid overtime_hours_holiday,0.2,0.3,0.3,0.4,0.5,0.6,0.7,0.7,0.8
+B09,fixed,8,contract_signed overtime_exists start_date work_schedule no_contract_months overtime_period overtime_hours_weekday overtime_hours_rest,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.75,0.75
+B09,random,8,no_contract_months contract_signed overtime_exists start_date arbitration_filed overtime_paid overtime_period overtime_evidence,0.0,0.125,0.25,0.375,0.5,0.5,0.5,0.625,0.625
+B09,full_no_voi,8,contract_signed overtime_exists start_date work_schedule no_contract_months overtime_period overtime_hours_weekday overtime_hours_rest,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.75,0.75
+B09,full,8,contract_signed overtime_exists start_date work_schedule no_contract_months overtime_period monthly_wage overtime_hours_weekday,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.875,0.875
+B09,llm,8,contract_signed overtime_exists start_date no_contract_months arbitration_filed monthly_wage demand_contract employer,0.0,0.125,0.25,0.375,0.5,0.5,0.625,0.75,0.75
+B09,rag,8,work_schedule no_contract_months overtime_exists start_date arbitration_filed monthly_wage employer demand_contract,0.0,0.125,0.25,0.375,0.5,0.5,0.625,0.625,0.75
+B11,fixed,7,contract_signed start_date no_contract_months demand_contract monthly_wage employer arbitration_filed,0.2,0.2,0.4,0.6,0.8,1.0,1.0,1.0,1.0
+B11,random,7,employer demand_contract start_date contract_signed no_contract_months arbitration_filed monthly_wage,0.2,0.2,0.4,0.6,0.6,0.8,0.8,1.0,1.0
+B11,full_no_voi,4,start_date no_contract_months demand_contract monthly_wage,0.2,0.4,0.6,0.8,1.0,1.0,1.0,1.0,1.0
+B11,full,4,start_date no_contract_months monthly_wage demand_contract,0.2,0.4,0.6,0.8,1.0,1.0,1.0,1.0,1.0
+B11,llm,6,start_date arbitration_filed no_contract_months monthly_wage employer demand_contract,0.2,0.4,0.4,0.6,0.8,0.8,1.0,1.0,1.0
+B11,rag,6,no_contract_months arbitration_filed start_date monthly_wage demand_contract employer,0.2,0.4,0.4,0.6,0.8,1.0,1.0,1.0,1.0
+B12,fixed,8,contract_signed injury_date injury_at_work start_date no_contract_months injury_reported injury_recognized disability_level,0.0,0.1111,0.2222,0.3333,0.4444,0.4444,0.5556,0.6667,0.7778
+B12,random,8,disability_level demand_contract injury_at_work no_contract_months monthly_wage arbitration_filed claim_type contract_signed,0.0,0.1111,0.1111,0.2222,0.2222,0.3333,0.3333,0.3333,0.4444
+B12,full_no_voi,8,injury_date contract_signed injury_at_work start_date injury_reported injury_recognized disability_level work_injury_insurance,0.0,0.1111,0.2222,0.3333,0.4444,0.5556,0.6667,0.7778,0.8889
+B12,full,8,injury_date contract_signed injury_at_work start_date injury_reported injury_recognized disability_level work_injury_insurance,0.0,0.1111,0.2222,0.3333,0.4444,0.5556,0.6667,0.7778,0.8889
+B12,llm,8,contract_signed injury_at_work no_contract_months injury_reported start_date injury_recognized arbitration_filed disability_level,0.0,0.1111,0.2222,0.2222,0.3333,0.4444,0.5556,0.5556,0.6667
+B12,rag,8,start_date injury_at_work contract_signed injury_date no_contract_months injury_reported injury_recognized arbitration_filed,0.0,0.1111,0.2222,0.3333,0.4444,0.4444,0.5556,0.6667,0.6667
+B14,fixed,8,injury_date injury_at_work injury_reported injury_recognized disability_level medical_cost work_injury_insurance injury_evidence,0.0,0.125,0.25,0.375,0.5,0.625,0.625,0.75,0.75
+B14,random,8,monthly_wage employer injury_date arbitration_filed start_date injury_reported medical_cost claim_type,0.0,0.125,0.125,0.25,0.25,0.375,0.5,0.5,0.5
+B14,full_no_voi,8,injury_date injury_at_work injury_reported injury_recognized disability_level work_injury_insurance start_date monthly_wage,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.875,1.0
+B14,full,8,injury_date injury_at_work injury_reported injury_recognized disability_level work_injury_insurance monthly_wage start_date,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.875,1.0
+B14,llm,8,injury_date injury_at_work injury_recognized disability_level work_injury_insurance monthly_wage claim_type medical_cost,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.75,0.75
+B14,rag,8,injury_at_work injury_recognized disability_level work_injury_insurance monthly_wage claim_type medical_cost employer,0.0,0.125,0.25,0.375,0.5,0.625,0.625,0.625,0.625
+B15,fixed,8,social_insurance injury_date injury_at_work social_insurance_gap injury_reported injury_recognized disability_level social_insurance_years,0.0,0.0909,0.1818,0.2727,0.3636,0.4545,0.5455,0.6364,0.6364
+B15,random,8,injury_reported forced_resignation_reason start_date employer monthly_wage medical_cost arbitration_filed injury_recognized,0.0,0.0909,0.0909,0.1818,0.1818,0.2727,0.2727,0.2727,0.3636
+B15,full_no_voi,8,injury_date social_insurance injury_at_work social_insurance_gap injury_reported injury_recognized disability_level social_insurance_claim,0.0,0.0909,0.1818,0.2727,0.3636,0.4545,0.5455,0.6364,0.7273
+B15,full,8,injury_date social_insurance injury_at_work social_insurance_gap injury_reported injury_recognized disability_level social_insurance_claim,0.0,0.0909,0.1818,0.2727,0.3636,0.4545,0.5455,0.6364,0.7273
+B15,llm,8,injury_at_work social_insurance injury_date injury_reported injury_recognized disability_level monthly_wage claim_type,0.0,0.0909,0.1818,0.2727,0.3636,0.4545,0.5455,0.6364,0.6364
+B15,rag,8,injury_at_work social_insurance injury_date injury_reported injury_recognized social_insurance_claim social_insurance_gap disability_level,0.0,0.0909,0.1818,0.2727,0.3636,0.4545,0.5455,0.6364,0.7273
+B17,fixed,8,social_insurance social_insurance_gap social_insurance_years housing_fund social_insurance_claim forced_resignation_reason start_date monthly_wage,0.4,0.4,0.6,0.6,0.6,0.6,0.6,0.8,1.0
+B17,random,8,social_insurance_years monthly_wage employer start_date social_insurance_claim social_insurance_gap arbitration_filed forced_resignation_reason,0.4,0.4,0.6,0.6,0.8,0.8,1.0,1.0,1.0
+B17,full_no_voi,3,social_insurance_gap start_date monthly_wage,0.4,0.6,0.8,1.0,1.0,1.0,1.0,1.0,1.0
+B17,full,3,social_insurance_gap start_date monthly_wage,0.4,0.6,0.8,1.0,1.0,1.0,1.0,1.0,1.0
+B17,llm,8,social_insurance_gap monthly_wage start_date employer social_insurance arbitration_filed social_insurance_claim forced_resignation_reason,0.4,0.6,0.8,1.0,1.0,1.0,1.0,1.0,1.0
+B17,rag,8,social_insurance_gap employer start_date monthly_wage social_insurance_claim arbitration_filed social_insurance social_insurance_years,0.4,0.6,0.6,0.8,1.0,1.0,1.0,1.0,1.0
+B18,fixed,8,social_insurance cumulative_work_years annual_leave_taken social_insurance_gap annual_leave_year social_insurance_years annual_leave_paid housing_fund,0.0,0.125,0.25,0.375,0.375,0.5,0.5,0.625,0.625
+B18,random,8,monthly_wage start_date social_insurance housing_fund annual_leave_year social_insurance_claim arbitration_filed cumulative_work_years,0.0,0.125,0.25,0.375,0.375,0.5,0.625,0.625,0.75
+B18,full_no_voi,8,social_insurance cumulative_work_years annual_leave_taken annual_leave_year annual_leave_paid monthly_wage social_insurance_claim start_date,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.875,1.0
+B18,full,8,social_insurance cumulative_work_years annual_leave_taken annual_leave_year monthly_wage annual_leave_paid social_insurance_claim start_date,0.0,0.125,0.25,0.375,0.5,0.625,0.75,0.875,1.0
+B18,llm,8,social_insurance cumulative_work_years housing_fund annual_leave_taken annual_leave_year annual_leave_paid monthly_wage start_date,0.0,0.125,0.25,0.25,0.375,0.5,0.625,0.75,0.875
+B18,rag,8,social_insurance cumulative_work_years housing_fund annual_leave_taken annual_leave_year annual_leave_paid monthly_wage start_date,0.0,0.125,0.25,0.25,0.375,0.5,0.625,0.75,0.875
+B20,fixed,7,cumulative_work_years annual_leave_taken annual_leave_year annual_leave_paid monthly_wage start_date arbitration_filed,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B20,random,7,cumulative_work_years annual_leave_paid annual_leave_taken annual_leave_year arbitration_filed monthly_wage start_date,0.0,0.1667,0.3333,0.5,0.6667,0.6667,0.8333,1.0,1.0
+B20,full_no_voi,6,cumulative_work_years annual_leave_taken annual_leave_year annual_leave_paid monthly_wage start_date,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B20,full,6,cumulative_work_years annual_leave_taken monthly_wage annual_leave_year annual_leave_paid start_date,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B20,llm,6,cumulative_work_years annual_leave_year annual_leave_taken monthly_wage annual_leave_paid start_date,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B20,rag,6,cumulative_work_years annual_leave_year annual_leave_taken monthly_wage start_date annual_leave_paid,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B21,fixed,8,noncompete_signed cumulative_work_years annual_leave_taken noncompete_months noncompete_compensation annual_leave_year noncompete_paid new_employer_competitor,0.0,0.0833,0.1667,0.25,0.3333,0.4167,0.5,0.5833,0.6667
+B21,random,8,annual_leave_year start_date new_employer_competitor arbitration_filed noncompete_months annual_leave_paid cumulative_work_years noncompete_signed,0.0,0.0833,0.1667,0.25,0.25,0.3333,0.4167,0.5,0.5833
+B21,full_no_voi,8,noncompete_signed cumulative_work_years annual_leave_taken noncompete_months noncompete_compensation annual_leave_year noncompete_paid new_employer_competitor,0.0,0.0833,0.1667,0.25,0.3333,0.4167,0.5,0.5833,0.6667
+B21,full,8,noncompete_signed cumulative_work_years annual_leave_taken noncompete_months monthly_wage noncompete_compensation annual_leave_year noncompete_paid,0.0,0.0833,0.1667,0.25,0.3333,0.3333,0.4167,0.5,0.5833
+B21,llm,8,cumulative_work_years noncompete_signed annual_leave_year noncompete_claim annual_leave_taken noncompete_paid annual_leave_paid new_employer_competitor,0.0,0.0833,0.1667,0.25,0.3333,0.4167,0.5,0.5833,0.6667
+B21,rag,8,noncompete_signed cumulative_work_years annual_leave_year noncompete_claim annual_leave_taken noncompete_paid annual_leave_paid noncompete_compensation,0.0,0.0833,0.1667,0.25,0.3333,0.4167,0.5,0.5833,0.6667
+B23,fixed,8,noncompete_signed noncompete_months noncompete_compensation noncompete_paid new_employer_competitor noncompete_claim monthly_wage dismiss_date,0.25,0.25,0.375,0.5,0.5,0.625,0.75,0.875,1.0
+B23,random,8,monthly_wage arbitration_filed noncompete_claim noncompete_months noncompete_signed new_employer_competitor noncompete_compensation dismiss_date,0.25,0.375,0.375,0.5,0.625,0.625,0.75,0.875,1.0
+B23,full_no_voi,6,noncompete_months noncompete_compensation new_employer_competitor noncompete_claim dismiss_date monthly_wage,0.25,0.375,0.5,0.625,0.75,0.875,1.0,1.0,1.0
+B23,full,6,noncompete_months noncompete_compensation new_employer_competitor noncompete_claim dismiss_date monthly_wage,0.25,0.375,0.5,0.625,0.75,0.875,1.0,1.0,1.0
+B23,llm,7,dismiss_date noncompete_claim noncompete_compensation new_employer_competitor noncompete_months monthly_wage arbitration_filed,0.25,0.375,0.5,0.625,0.75,0.875,1.0,1.0,1.0
+B23,rag,7,noncompete_claim dismiss_date new_employer_competitor noncompete_compensation noncompete_months arbitration_filed monthly_wage,0.25,0.375,0.5,0.625,0.75,0.875,0.875,1.0,1.0
+B24,fixed,8,noncompete_signed pregnancy_status maternity_dismissal noncompete_months noncompete_compensation maternity_leave_taken noncompete_paid maternity_allowance,0.0,0.1667,0.3333,0.5,0.5,0.5,0.6667,0.6667,0.8333
+B24,random,8,noncompete_months maternity_leave_taken noncompete_paid noncompete_signed social_insurance pregnancy_status dismiss_date new_employer_competitor,0.0,0.0,0.1667,0.1667,0.3333,0.3333,0.5,0.6667,0.6667
+B24,full_no_voi,8,noncompete_signed pregnancy_status maternity_dismissal maternity_leave_taken dismiss_date maternity_allowance maternity_dismissal monthly_wage,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B24,full,8,noncompete_signed pregnancy_status maternity_dismissal maternity_leave_taken dismiss_date maternity_allowance maternity_dismissal monthly_wage,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B24,llm,8,noncompete_signed pregnancy_status maternity_dismissal social_insurance dismiss_date monthly_wage arbitration_filed maternity_allowance,0.0,0.1667,0.3333,0.5,0.5,0.6667,0.6667,0.6667,0.8333
+B24,rag,8,noncompete_signed maternity_dismissal pregnancy_status dismiss_date monthly_wage social_insurance maternity_leave_taken maternity_allowance,0.0,0.1667,0.3333,0.5,0.6667,0.6667,0.6667,0.8333,1.0
+B26,fixed,8,pregnancy_status maternity_dismissal maternity_leave_taken maternity_allowance dismiss_date monthly_wage social_insurance arbitration_filed,0.3333,0.3333,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B26,random,8,arbitration_filed monthly_wage maternity_dismissal social_insurance maternity_leave_taken dismiss_date pregnancy_status maternity_allowance,0.3333,0.3333,0.5,0.5,0.5,0.6667,0.8333,0.8333,1.0
+B26,full_no_voi,4,maternity_leave_taken dismiss_date maternity_allowance monthly_wage,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0,1.0,1.0
+B26,full,4,maternity_leave_taken dismiss_date maternity_allowance monthly_wage,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0,1.0,1.0
+B26,llm,7,maternity_dismissal social_insurance monthly_wage dismiss_date maternity_leave_taken maternity_allowance arbitration_filed,0.3333,0.3333,0.3333,0.5,0.6667,0.8333,1.0,1.0,1.0
+B26,rag,6,maternity_dismissal social_insurance dismiss_date monthly_wage maternity_leave_taken arbitration_filed,0.3333,0.3333,0.3333,0.5,0.6667,0.8333,0.8333,0.8333,0.8333
+B27,fixed,8,pregnancy_status maternity_dismissal maternity_leave_taken maternity_allowance dismiss_date monthly_wage social_insurance arbitration_filed,0.0,0.2,0.4,0.6,0.6,0.8,1.0,1.0,1.0
+B27,random,8,maternity_dismissal arbitration_filed social_insurance dismiss_date monthly_wage maternity_leave_taken maternity_allowance pregnancy_status,0.0,0.2,0.2,0.2,0.4,0.6,0.8,0.8,1.0
+B27,full_no_voi,7,pregnancy_status maternity_dismissal maternity_leave_taken dismiss_date maternity_allowance monthly_wage maternity_allowance,0.0,0.2,0.4,0.6,0.8,0.8,1.0,1.0,1.0
+B27,full,8,pregnancy_status maternity_dismissal maternity_leave_taken dismiss_date maternity_allowance maternity_dismissal monthly_wage maternity_allowance,0.0,0.2,0.4,0.6,0.8,0.8,0.8,1.0,1.0
+B27,llm,8,pregnancy_status maternity_dismissal dismiss_date monthly_wage social_insurance arbitration_filed maternity_leave_taken maternity_allowance,0.0,0.2,0.4,0.6,0.8,0.8,0.8,1.0,1.0
+B27,rag,8,pregnancy_status maternity_dismissal dismiss_date monthly_wage social_insurance arbitration_filed maternity_leave_taken maternity_allowance,0.0,0.2,0.4,0.6,0.8,0.8,0.8,1.0,1.0
+B29,fixed,8,dispatch_type employer actual_employer work_management pay_by platform_worker uniform_tools start_date,0.25,0.25,0.375,0.5,0.625,0.75,0.75,0.75,0.875
+B29,random,8,uniform_tools monthly_wage platform_worker arbitration_filed claim_type social_insurance dispatch_type actual_employer,0.25,0.25,0.375,0.375,0.375,0.375,0.375,0.375,0.5
+B29,full_no_voi,6,employer actual_employer work_management pay_by start_date monthly_wage,0.25,0.375,0.5,0.625,0.75,0.875,1.0,1.0,1.0
+B29,full,6,employer actual_employer work_management pay_by start_date monthly_wage,0.25,0.375,0.5,0.625,0.75,0.875,1.0,1.0,1.0
+B29,llm,8,employer actual_employer pay_by work_management claim_type social_insurance start_date arbitration_filed,0.25,0.375,0.5,0.625,0.75,0.75,0.75,0.875,0.875
+B29,rag,8,employer actual_employer work_management social_insurance pay_by start_date claim_type arbitration_filed,0.25,0.375,0.5,0.625,0.625,0.75,0.875,0.875,0.875
+B30,fixed,8,dispatch_type employer actual_employer work_management pay_by platform_worker uniform_tools start_date,0.0,0.1429,0.2857,0.2857,0.4286,0.5714,0.5714,0.5714,0.7143
+B30,random,8,platform_worker claim_type monthly_wage start_date work_management uniform_tools pay_by employer,0.0,0.0,0.1429,0.2857,0.4286,0.5714,0.5714,0.7143,0.8571
+B30,full_no_voi,8,dispatch_type employer actual_employer work_management pay_by start_date monthly_wage claim_type,0.0,0.1429,0.2857,0.2857,0.4286,0.5714,0.7143,0.8571,1.0
+B30,full,8,dispatch_type employer actual_employer work_management pay_by start_date monthly_wage claim_type,0.0,0.1429,0.2857,0.2857,0.4286,0.5714,0.7143,0.8571,1.0
+B30,llm,8,dispatch_type employer work_management pay_by actual_employer platform_worker claim_type start_date,0.0,0.1429,0.2857,0.4286,0.5714,0.5714,0.5714,0.7143,0.8571
+B30,rag,8,dispatch_type employer platform_worker work_management actual_employer pay_by claim_type uniform_tools,0.0,0.1429,0.2857,0.2857,0.4286,0.4286,0.5714,0.7143,0.7143
+B32,fixed,8,contract_signed contract_type probation probation_length probation_wage illegal_probation contract_terms_changed contract_copies,0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.7
+B32,random,8,illegal_probation contract_copies claim_type probation_wage monthly_wage start_date probation_length contract_signed,0.0,0.1,0.1,0.2,0.3,0.4,0.5,0.6,0.7
+B32,full_no_voi,8,contract_signed contract_type probation contract_terms_changed probation_length probation_wage illegal_probation start_date,0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8
+B32,full,8,contract_signed contract_type probation contract_terms_changed probation_length probation_wage illegal_probation start_date,0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8
+B32,llm,8,probation contract_terms_changed probation_length probation_wage contract_type illegal_probation contract_signed claim_type,0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8
+B32,rag,8,probation contract_terms_changed contract_type probation_length illegal_probation claim_type contract_signed start_date,0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8
+B33,fixed,8,contract_signed contract_type probation probation_length probation_wage illegal_probation contract_terms_changed contract_copies,0.0,0.1667,0.1667,0.3333,0.3333,0.3333,0.3333,0.5,0.5
+B33,random,8,probation_length illegal_probation monthly_wage contract_signed claim_type start_date probation contract_terms_changed,0.0,0.0,0.0,0.1667,0.3333,0.5,0.6667,0.8333,1.0
+B33,full_no_voi,7,contract_signed contract_type probation contract_terms_changed start_date monthly_wage claim_type,0.0,0.1667,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0
+B33,full,7,contract_signed contract_type probation contract_terms_changed start_date monthly_wage claim_type,0.0,0.1667,0.1667,0.3333,0.5,0.6667,0.8333,1.0,1.0
+B33,llm,8,contract_signed probation contract_type contract_terms_changed start_date claim_type contract_copies monthly_wage,0.0,0.1667,0.3333,0.3333,0.5,0.6667,0.8333,0.8333,1.0
+B33,rag,8,contract_signed probation contract_type contract_terms_changed start_date claim_type contract_copies monthly_wage,0.0,0.1667,0.3333,0.3333,0.5,0.6667,0.8333,0.8333,1.0
+B35,fixed,8,claim_type amount_in_dispute arbitration_filed arbitration_date arbitration_result court_filed deadline_aware employer,0.1429,0.2857,0.4286,0.4286,0.5714,0.7143,0.8571,1.0,1.0
+B35,random,8,claim_type arbitration_result deadline_aware arbitration_filed amount_in_dispute work_location arbitration_date court_filed,0.1429,0.2857,0.4286,0.5714,0.5714,0.7143,0.7143,0.8571,1.0
+B35,full_no_voi,6,claim_type amount_in_dispute deadline_aware arbitration_date arbitration_result court_filed,0.1429,0.2857,0.4286,0.5714,0.7143,0.8571,1.0,1.0,1.0
+B35,full,6,claim_type amount_in_dispute deadline_aware arbitration_date arbitration_result court_filed,0.1429,0.2857,0.4286,0.5714,0.7143,0.8571,1.0,1.0,1.0
+B35,llm,6,arbitration_result arbitration_date claim_type amount_in_dispute employer work_location,0.1429,0.2857,0.4286,0.5714,0.7143,0.7143,0.7143,0.7143,0.7143
+B35,rag,7,arbitration_result arbitration_date claim_type amount_in_dispute employer work_location deadline_aware,0.1429,0.2857,0.4286,0.5714,0.7143,0.7143,0.7143,0.8571,0.8571
+B36,fixed,8,claim_type amount_in_dispute arbitration_filed arbitration_date arbitration_result court_filed deadline_aware employer,0.0,0.1667,0.3333,0.5,0.5,0.6667,0.8333,1.0,1.0
+B36,random,8,work_location court_filed arbitration_filed arbitration_date employer claim_type deadline_aware arbitration_result,0.0,0.0,0.1667,0.3333,0.3333,0.3333,0.5,0.6667,0.8333
+B36,full_no_voi,7,claim_type amount_in_dispute arbitration_filed arbitration_date deadline_aware arbitration_result court_filed,0.0,0.1667,0.3333,0.5,0.5,0.6667,0.8333,1.0,1.0
+B36,full,7,claim_type amount_in_dispute arbitration_filed arbitration_date deadline_aware arbitration_result court_filed,0.0,0.1667,0.3333,0.5,0.5,0.6667,0.8333,1.0,1.0
+B36,llm,8,arbitration_filed arbitration_result claim_type arbitration_date amount_in_dispute work_location deadline_aware employer,0.0,0.1667,0.3333,0.5,0.5,0.6667,0.6667,0.8333,0.8333
+B36,rag,8,arbitration_filed arbitration_result arbitration_date amount_in_dispute claim_type work_location deadline_aware employer,0.0,0.1667,0.3333,0.3333,0.5,0.6667,0.6667,0.8333,0.8333
+B37,fixed,8,dismiss_date who_initiated stated_reason rule_publicized rule_exists misconduct_proof training_or_transfer rule_democratic,0.1111,0.2222,0.2222,0.3333,0.3333,0.3333,0.3333,0.3333,0.3333
+B37,random,8,forced_resignation_reason claim_type contract_expired rule_exists rule_democratic compensation_paid deadline_aware union_notified,0.1111,0.2222,0.3333,0.3333,0.3333,0.3333,0.3333,0.3333,0.3333
+B37,full_no_voi,8,dismiss_date stated_reason start_date monthly_wage contract_signed claim_type forced_resignation_reason employer,0.1111,0.2222,0.3333,0.4444,0.5556,0.6667,0.7778,0.8889,1.0
+B37,full,8,dismiss_date stated_reason start_date monthly_wage contract_signed claim_type forced_resignation_reason employer,0.1111,0.2222,0.3333,0.4444,0.5556,0.6667,0.7778,0.8889,1.0
+B37,llm,2,forced_resignation_reason compensation_paid,0.1111,0.2222,0.2222,0.2222,0.2222,0.2222,0.2222,0.2222,0.2222
+B37,rag,2,forced_resignation_reason compensation_paid,0.1111,0.2222,0.2222,0.2222,0.2222,0.2222,0.2222,0.2222,0.2222
+B38,fixed,8,dismiss_date who_initiated stated_reason rule_publicized rule_exists misconduct_proof training_or_transfer rule_democratic,0.2,0.3,0.4,0.4,0.4,0.4,0.4,0.4,0.4
+B38,random,8,notice_30d monthly_wage stated_reason start_date who_initiated rule_publicized arbitration_filed rule_democratic,0.2,0.2,0.3,0.3,0.4,0.5,0.5,0.5,0.5
+B38,full_no_voi,8,dismiss_date who_initiated union_notified start_date monthly_wage contract_signed claim_type employer,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0
+B38,full,8,dismiss_date who_initiated union_notified start_date monthly_wage contract_signed claim_type employer,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0
+B38,llm,4,start_date monthly_wage dismiss_date pregnancy_status,0.2,0.3,0.4,0.5,0.5,0.5,0.5,0.5,0.5
+B38,rag,4,start_date monthly_wage dismiss_date pregnancy_status,0.2,0.3,0.4,0.5,0.5,0.5,0.5,0.5,0.5
